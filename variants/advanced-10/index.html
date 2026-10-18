@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+  Machina Template
+-->
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>The Machina - Automotive Tech HTML Template 167</title>
+        <meta name="description"
+              content="The Machina is a 4-section bi-directional virtual scroll HTML template with a sci-fi automotive design system, vanilla JS only.">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400&display=swap"
+              rel="stylesheet">
+        <link rel="stylesheet" href="templatemo-632-machina-style.css">
+    </head>
+    <body>
+<a href="../index.html" style="position:fixed;top:16px;left:16px;z-index:9999;padding:10px 16px;border-radius:10px;background:rgba(0,0,0,.7);color:#fff;font-family:system-ui,sans-serif;font-size:13px;font-weight:600;text-decoration:none;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2)">← Назад к каталогу</a>
+
+        <!-- ============================================================ -->
+        <!-- HUD OVERLAY - fixed frame, no conventional footer            -->
+        <!-- ============================================================ -->
+        <div class="hud" aria-hidden="false">
+            <div class="hud-frame" aria-hidden="true">
+                <span class="ck"></span>
+            </div>
+            <div class="hud-item hud-brand">MACHINA<span class="slash">//</span></div>
+            <div class="hud-item hud-index">SYS <b id="hud-block">01</b> / 04</div>
+            <div class="hud-item hud-hint" id="hud-hint" aria-hidden="true">SCROLL TO ENGAGE</div>
+            <div class="hud-item hud-arrows">
+                <button class="arrow-btn up"
+                        id="arrow-up"
+                        aria-label="Previous section"
+                        disabled>
+                    <span class="chev" aria-hidden="true"></span>
+                </button>
+                <button class="arrow-btn down" id="arrow-down" aria-label="Next section">
+                    <span class="chev" aria-hidden="true"></span>
+                </button>
+            </div>
+            <div class="hud-item hud-progress">
+                <span class="bar" aria-hidden="true"><i id="hud-bar"></i></span>
+                <span id="hud-pct">000%</span>
+            </div>
+        </div>
+        <span class="seam" aria-hidden="true"></span>
+        <main class="stage" id="stage">
+            <!-- ========================================================== -->
+            <!-- BLOCK 1 // TELEMETRY HERO                                   -->
+            <!-- ========================================================== -->
+            <section class="panel t-left" data-i="0" aria-label="Machina V-9 introduction">
+                <div class="panel-inner">
+                    </div>
+            </section>
+            <section class="panel t-right panel-media"
+                     data-i="3"
+                     aria-label="Selected data readout">
+                <div class="kinetic-panel">
+                    <p class="kinetic-label" id="kinetic-label">CHANNEL // PERFORMANCE</p>
+                    <h2 class="kinetic-value" id="kinetic-value">
+                        0-60
+                        <br>
+                        1.9 SEC
+                    </h2>
+                    <p class="kinetic-sub" id="kinetic-sub"><b>TRI MOTOR</b> TORQUE VECTORING</p>
+                </div>
+            </section>
+        </main>
+        <script src="templatemo-632-machina-script.js"></script>
+    </body>
+</html>

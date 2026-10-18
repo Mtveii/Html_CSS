@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DigitalWeb — Дизайн-студия сайтов, ботов и автоматизации</title>
+<meta name="description" content="DigitalWeb — современные сайты, Telegram-боты, ИИ-помощники и автоматизация бизнеса. 20 вариантов дизайна на выбор.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05060a;
+  --bg2:#0a0c14;
+  --panel:rgba(255,255,255,0.04);
+  --panel2:rgba(255,255,255,0.07);
+  --border:rgba(255,255,255,0.08);
+  --border2:rgba(255,255,255,0.14);
+  --text:#eef1f8;
+  --muted:#8a93a8;
+  --muted2:#5b6478;
+  --accent:#7c5cff;
+  --accent2:#22d3ee;
+  --accent3:#ff4d8d;
+  --gold:#f5c542;
+  --green:#34d399;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+/* canvas bg */
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 0;backdrop-filter:blur(14px);background:rgba(5,6,10,0.55);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1320px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:-0.02em}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;box-shadow:0 0 30px rgba(124,92,255,.45);position:relative;overflow:hidden}
+.logo-mark::after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);animation:shimmer 3s infinite}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.logo-text span{color:var(--accent2)}
+.nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{padding:10px 20px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#5a3fd4);font-weight:600;font-size:14px;box-shadow:0 8px 24px rgba(124,92,255,.35);transition:transform .2s,box-shadow .2s}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(124,92,255,.5)}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 32px 80px;z-index:1}
+.hero-inner{max-width:1320px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(124,92,255,.12);border:1px solid rgba(124,92,255,.3);font-size:13px;color:#c9bfff;margin-bottom:28px}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(40px,6vw,84px);font-weight:700;line-height:1.02;letter-spacing:-0.035em;margin-bottom:24px}
+.hero h1 .grad{background:linear-gradient(120deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 200%;animation:gradshift 6s ease infinite}
+@keyframes gradshift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero p.lead{font-size:clamp(16px,1.4vw,20px);color:var(--muted);max-width:560px;margin-bottom:36px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px}
+.btn{padding:16px 28px;border-radius:12px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:10px;transition:all .25s}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#5a3fd4);box-shadow:0 12px 40px rgba(124,92,255,.4);color:#fff}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 50px rgba(124,92,255,.55)}
+.btn-ghost{background:var(--panel2);border:1px solid var(--border2);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:520px}
+.stat .num{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;background:linear-gradient(120deg,#fff,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+.hero-visual{position:relative;height:520px}
+#hero-canvas{width:100%;height:100%;border-radius:24px;background:radial-gradient(ellipse at center,rgba(124,92,255,.15),transparent 70%)}
+
+/* sections */
+section{position:relative;z-index:1;padding:100px 32px}
+.container{max-width:1320px;margin:0 auto}
+.section-head{margin-bottom:60px;max-width:720px}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:var(--accent2);font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:24px;height:1px;background:var(--accent2)}
+.section-head h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,4vw,56px);font-weight:700;letter-spacing:-0.03em;line-height:1.05;margin-bottom:18px}
+.section-head p{color:var(--muted);font-size:17px}
+
+/* services grid */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{padding:32px;border-radius:20px;background:linear-gradient(180deg,var(--panel),transparent);border:1px solid var(--border);position:relative;overflow:hidden;transition:all .3s}
+.svc:hover{transform:translateY(-6px);border-color:var(--border2);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.svc .icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;margin-bottom:20px;background:linear-gradient(135deg,rgba(124,92,255,.2),rgba(34,211,238,.12));border:1px solid var(--border2)}
+.svc h3{font-size:20px;font-weight:600;margin-bottom:10px}
+.svc p{color:var(--muted);font-size:14px;margin-bottom:18px}
+.svc .price{display:flex;align-items:baseline;gap:6px;font-family:'Space Grotesk',sans-serif}
+.svc .price .amt{font-size:28px;font-weight:700}
+.svc .price .cur{color:var(--muted);font-size:14px}
+.svc .time{font-size:12px;color:var(--muted2);margin-top:6px}
+.svc .tag{position:absolute;top:18px;right:18px;font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(52,211,153,.12);color:var(--green);border:1px solid rgba(52,211,153,.25)}
+
+/* concept message */
+.concept{background:linear-gradient(180deg,var(--bg2),var(--bg));position:relative;overflow:hidden}
+.concept::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(124,92,255,.18),transparent 70%);pointer-events:none}
+.concept-card{max-width:880px;margin:0 auto;padding:48px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--border2);backdrop-filter:blur(10px);position:relative}
+.concept-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent)}
+.concept-card .welcome{font-size:26px;font-weight:700;margin-bottom:18px;font-family:'Space Grotesk',sans-serif}
+.concept-card .body{color:var(--muted);font-size:16px;line-height:1.7}
+.concept-card .body p{margin-bottom:14px}
+.concept-card .body ul{list-style:none;margin:14px 0}
+.concept-card .body ul li{padding:6px 0;display:flex;gap:10px;align-items:flex-start}
+.concept-card .body ul li::before{content:'•';color:var(--accent2);font-weight:700}
+.concept-card .sign{margin-top:24px;padding-top:24px;border-top:1px solid var(--border);font-weight:600;color:var(--accent2)}
+
+/* gallery */
+.gallery-tabs{display:flex;gap:12px;margin-bottom:40px;flex-wrap:wrap}
+.tab{padding:12px 24px;border-radius:12px;background:var(--panel);border:1px solid var(--border);font-weight:500;font-size:14px;transition:all .2s}
+.tab.active{background:linear-gradient(135deg,var(--accent),#5a3fd4);border-color:transparent;box-shadow:0 8px 24px rgba(124,92,255,.35)}
+.tab:hover:not(.active){background:var(--panel2)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--border);position:relative;transition:all .35s;cursor:pointer}
+.card:hover{transform:translateY(-8px) scale(1.01);border-color:var(--border2);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.card-thumb{aspect-ratio:16/10;position:relative;overflow:hidden}
+.card-thumb canvas,.card-thumb .preview{width:100%;height:100%}
+.card-info{padding:16px 18px}
+.card-info h4{font-size:15px;font-weight:600;margin-bottom:4px}
+.card-info p{font-size:12px;color:var(--muted)}
+.card-badge{position:absolute;top:12px;left:12px;font-size:10px;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);border:1px solid var(--border2);text-transform:uppercase;letter-spacing:.08em}
+.card-num{position:absolute;bottom:12px;right:12px;font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;color:rgba(255,255,255,.15)}
+
+/* preview styles inside thumbs (css mini) */
+.th{position:absolute;inset:0;display:flex;flex-direction:column;padding:14px;gap:6px}
+.th-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.15);width:60%}
+.th-bar.w{width:80%}.th-bar.s{width:40%}
+.th-block{flex:1;border-radius:6px;margin-top:6px}
+.th-row{display:flex;gap:6px;margin-top:6px}
+.th-col{flex:1;border-radius:4px;height:100%}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.85);backdrop-filter:blur(12px)}
+.modal.open{display:flex}
+.modal-frame{width:96vw;height:92vh;border-radius:18px;overflow:hidden;border:1px solid var(--border2);background:#000;position:relative}
+.modal-frame iframe{width:100%;height:100%;border:0}
+.modal-close{position:absolute;top:14px;right:14px;z-index:5;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.7);border:1px solid var(--border2);color:#fff;font-size:20px;display:grid;place-items:center;backdrop-filter:blur(8px)}
+.modal-close:hover{background:var(--accent)}
+
+/* footer */
+.footer{padding:60px 32px 40px;border-top:1px solid var(--border);position:relative;z-index:1}
+.footer-inner{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+.footer h4{font-size:14px;margin-bottom:14px;color:var(--text)}
+.footer p,.footer a{color:var(--muted);font-size:14px;line-height:1.8}
+.footer a:hover{color:var(--text)}
+.footer-bottom{max-width:1320px;margin:40px auto 0;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;color:var(--muted2);font-size:13px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* responsive */
+@media (max-width:980px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-visual{height:360px}
+  .services{grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .footer-inner{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .services{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}
+  .nav-links{display:none}
+  section{padding:70px 20px}
+  .hero{padding:100px 20px 60px}
+}
+
+/* marquee */
+.marquee{overflow:hidden;padding:28px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(255,255,255,.02)}
+.marquee-track{display:flex;gap:48px;animation:marq 28s linear infinite;white-space:nowrap}
+.marquee-track span{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;color:var(--muted2);display:flex;align-items:center;gap:14px}
+.marquee-track span::before{content:'✦';color:var(--accent)}
+@keyframes marq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* pricing table */
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.price-card{padding:32px;border-radius:20px;background:var(--panel);border:1px solid var(--border);position:relative}
+.price-card.featured{background:linear-gradient(180deg,rgba(124,92,255,.15),rgba(255,255,255,.02));border-color:var(--accent);transform:scale(1.04)}
+.price-card.featured .ribbon{position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:6px 16px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent3));font-size:12px;font-weight:700}
+.price-card h3{font-size:18px;margin-bottom:8px}
+.price-card .amt{font-family:'Space Grotesk',sans-serif;font-size:44px;font-weight:700;margin:12px 0}
+.price-card ul{list-style:none;margin-top:18px}
+.price-card ul li{padding:8px 0;font-size:14px;color:var(--muted);display:flex;gap:8px}
+.price-card ul li::before{content:'✓';color:var(--green);font-weight:700}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.contact-form{display:flex;flex-direction:column;gap:14px}
+.contact-form input,.contact-form textarea{padding:16px 18px;border-radius:12px;background:var(--panel);border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:15px;outline:none;transition:border .2s}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--accent)}
+.contact-form textarea{min-height:140px;resize:vertical}
+.contact-info{display:flex;flex-direction:column;gap:20px}
+.ci{padding:24px;border-radius:16px;background:var(--panel);border:1px solid var(--border)}
+.ci .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.ci .val{font-size:18px;font-weight:600}
+@media (max-width:980px){.contact-grid{grid-template-columns:1fr}.pricing{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#"><div class="logo-mark">D</div><div class="logo-text">Digital<span>Web</span></div></a>
+    <div class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#examples">Примеры</a>
+      <a href="#designs">Дизайны</a>
+      <a href="#contact">Контакты</a>
+    </div>
+    <a class="nav-cta" href="#contact">Обсудить проект</a>
+    <button class="nav-burger" id="burger" aria-label="Меню" style="display:none;width:40px;height:40px;border-radius:10px;background:var(--panel2);border:1px solid var(--border2);color:#fff;font-size:20px">☰</button>
+  </div>
+</nav>
+<div id="mobileMenu" style="display:none;position:fixed;top:70px;left:0;right:0;z-index:49;background:rgba(5,6,10,.95);backdrop-filter:blur(14px);padding:20px 32px;border-bottom:1px solid var(--border)">
+  <a href="#services" style="display:block;padding:12px 0;color:var(--muted)">Услуги</a>
+  <a href="#examples" style="display:block;padding:12px 0;color:var(--muted)">Примеры</a>
+  <a href="#designs" style="display:block;padding:12px 0;color:var(--muted)">Дизайны</a>
+  <a href="#contact" style="display:block;padding:12px 0;color:var(--muted)">Контакты</a>
+</div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span class="dot"></span>Доступны для новых проектов</div>
+      <h1>Создаём сайты,<br>которые <span class="grad">продают</span><br>и запоминаются</h1>
+      <p class="lead">DigitalWeb — современные сайты, Telegram-боты, ИИ-помощники и автоматизация бизнеса. Покажем 20 вариантов дизайна: от минимализма до 3D-пространств.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#designs">Смотреть дизайны →</a>
+        <a class="btn btn-ghost" href="#concept">Наш концепт</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="num">20</div><div class="lbl">вариантов дизайна</div></div>
+        <div class="stat"><div class="num">24/7</div><div class="lbl">ИИ-помощник</div></div>
+        <div class="stat"><div class="num">3д</div><div class="lbl">3D-визуализация</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <canvas id="hero-canvas"></canvas>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Сайты-визитки</span><span>Многостраничные сайты</span><span>Онлайн-запись</span><span>Telegram-боты</span><span>ИИ-помощники</span><span>Автоматизация</span><span>CRM-интеграция</span><span>n8n & Make</span><span>3D-дизайн</span><span>Премиум-оформление</span>
+    <span>Сайты-визитки</span><span>Многостраничные сайты</span><span>Онлайн-запись</span><span>Telegram-боты</span><span>ИИ-помощники</span><span>Автоматизация</span><span>CRM-интеграция</span><span>n8n & Make</span><span>3D-дизайн</span><span>Премиум-оформление</span>
+  </div>
+</div>
+
+<section id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Услуги</div>
+      <h2>Всё для роста<br>вашего бизнеса</h2>
+      <p>Подбираем решения под ваши задачи — от простой визитки до сложной автоматизации и ИИ.</p>
+    </div>
+    <div class="services">
+      <div class="svc reveal"><div class="icon">🌐</div><h3>Сайт-визитка</h3><p>Одна страница: кто вы, что делаете, контакты, кнопка «Связаться».</p><div class="price"><span class="amt">$5</span><span class="cur">USD</span></div><div class="time">⏱ 1/2 часа</div><span class="tag">Быстро</span></div>
+      <div class="svc reveal"><div class="icon">📄</div><h3>Сайт до 5 страниц</h3><p>Услуги, цены, о нас, контакты и форма заявки. Заявки приходят в Telegram или на почту.</p><div class="price"><span class="amt">$10</span><span class="cur">USD</span></div><div class="time">⏱ 2/3 часа</div></div>
+      <div class="svc reveal"><div class="icon">📅</div><h3>Сайт с онлайн-записью</h3><p>Клиент сам выбирает время и записывается, вы получаете уведомление.</p><div class="price"><span class="amt">$30</span><span class="cur">USD</span></div><div class="time">⏱ 2 дня</div><span class="tag">Популярно</span></div>
+      <div class="svc reveal"><div class="icon">💬</div><h3>Telegram-бот «Меню и вопросы»</h3><p>Отвечает на частые вопросы: цены, адрес, график работы.</p><div class="price"><span class="amt">$5</span><span class="cur">USD</span></div><div class="time">⏱ 1/2 часа</div></div>
+      <div class="svc reveal"><div class="icon">🤖</div><h3>Telegram-бот записи</h3><p>Клиенты записываются сами, бот напоминает им о визите.</p><div class="price"><span class="amt">$10</span><span class="cur">USD</span></div><div class="time">⏱ 1 день</div></div>
+      <div class="svc reveal"><div class="icon">🧠</div><h3>ИИ-помощник</h3><p>Отвечает клиентам вместо вас 24/7, знает ваши услуги и цены.</p><div class="price"><span class="amt">$15</span><span class="cur">USD</span></div><div class="time">⏱ 2 дня</div><span class="tag">Хит</span></div>
+      <div class="svc reveal"><div class="icon">⚙️</div><h3>Автоматизация</h3><p>Заявки сами попадают в таблицу, вам приходят уведомления, переносить данные вручную не нужно.</p><div class="price"><span class="amt">$10</span><span class="cur">USD</span></div><div class="time">⏱ 1 день</div></div>
+      <div class="svc reveal"><div class="icon">🎨</div><h3>Дизайн и брендинг</h3><p>Логотипы, баннеры, тексты, фирменный стиль для вашего проекта.</p><div class="price"><span class="amt">$15</span><span class="cur">USD</span></div><div class="time">⏱ по договорённости</div></div>
+      <div class="svc reveal"><div class="icon">🔧</div><h3>Доработка сайтов</h3><p>Исправление, оптимизация, подключение домена и хостинга, размещение.</p><div class="price"><span class="amt">$10</span><span class="cur">USD</span></div><div class="time">⏱ от 1 дня</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="examples">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Примеры</div>
+      <h2>Telegram-боты<br>и ИИ в действии</h2>
+      <p>Реальные сценарии, которые мы реализуем для клиентов.</p>
+    </div>
+    <div class="services">
+      <div class="svc reveal"><div class="icon">💬</div><h3>Бот «Меню и вопросы»</h3><p>Клиент: «Какие цены?» → Бот: «Визитка $5, до 5 страниц $10...» → Клиент: «Адрес?» → Бот: «ул. Примерная 10, 9:00–21:00»</p><div class="price"><span class="amt">$5</span><span class="cur">USD</span></div><div class="time">⏱ 1/2 часа</div></div>
+      <div class="svc reveal"><div class="icon">📅</div><h3>Бот записи</h3><p>Клиент: «Записаться» → Бот: «Выберите дату» → Клиент: «19.10, 15:00» → Бот: «✅ Запись подтверждена! Напомним за день»</p><div class="price"><span class="amt">$10</span><span class="cur">USD</span></div><div class="time">⏱ 1 день</div></div>
+      <div class="svc reveal"><div class="icon">🧠</div><h3>ИИ-помощник 24/7</h3><p>Клиент: «Делаете интернет-магазины?» → ИИ: «Да! От $50, 5–7 дней. Вот 3 примера →»</p><div class="price"><span class="amt">$15</span><span class="cur">USD</span></div><div class="time">⏱ 2 дня</div><span class="tag">Хит</span></div>
+      <div class="svc reveal"><div class="icon">⚙️</div><h3>Автоматизация</h3><p>Заявка с сайта → Google Sheets → уведомление в Telegram → авто-ответ клиенту. Ручной труд: 0 минут.</p><div class="price"><span class="amt">$10</span><span class="cur">USD</span></div><div class="time">⏱ 1 день</div></div>
+    </div>
+    <div class="reveal" style="margin-top:40px;padding:28px;border-radius:18px;background:var(--panel);border:1px solid var(--border)">
+      <h3 style="margin-bottom:14px">✅ Почему нам доверяют</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;color:var(--muted);font-size:14px">
+        <div>✓ Реальные проекты, не шаблоны</div><div>✓ Код пишем сами, без конструкторов</div><div>✓ Фиксированная цена и сроки</div><div>✓ Исходники передаём клиенту</div><div>✓ Поддержка 30 дней бесплатно</div><div>✓ Ответ в Telegram за час</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="designs">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Каталог дизайнов</div>
+      <h2>20 вариантов<br>оформления</h2>
+      <p>Не просто смена цветов — каждая страница это отдельная концепция: от чистого минимализма до 3D-пространств с анимацией скролла. Нажмите на карточку, чтобы открыть полный превью.</p>
+    </div>
+    <div class="gallery-tabs">
+      <button class="tab active" data-tab="simple">Простые (10)</button>
+      <button class="tab" data-tab="advanced">Продвинутые (10)</button>
+      <button class="tab" data-tab="all">Все (20)</button>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Контакты</div>
+      <h2>Обсудим ваш проект</h2>
+      <p>Опишите задумку — подберём решение и отправим предложение.</p>
+    </div>
+    <div class="contact-grid">
+      <form class="contact-form" onsubmit="event.preventDefault();alert('Спасибо! Мы свяжемся с вами.');">
+        <input type="text" placeholder="Ваше имя" required>
+        <input type="tel" placeholder="Телефон / Telegram" required>
+        <textarea placeholder="Расскажите о проекте..."></textarea>
+        <button class="btn btn-primary" type="submit">Отправить заявку →</button>
+      </form>
+      <div class="contact-info">
+        <div class="ci"><div class="lbl">Telegram</div><div class="val">@DigitalWeb</div></div>
+        <div class="ci"><div class="lbl">Email</div><div class="val">digitalifoundry@gmail.com</div></div>
+        <div class="ci"><div class="lbl">Время ответа</div><div class="val">до 1 часа</div></div>
+        <div class="ci"><div class="lbl">Работаем</div><div class="val">24/7 онлайн</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="#"><div class="logo-mark">D</div><div class="logo-text">Digital<span>Web</span></div></a>
+      <p style="margin-top:16px;max-width:360px">Современные сайты, Telegram-боты, ИИ-помощники и автоматизация бизнеса. Ваши идеи — наши решения — ваш рост.</p>
+    </div>
+    <div>
+      <h4>Услуги</h4>
+      <a href="#services">Сайты</a><br>
+      <a href="#services">Боты и ИИ</a><br>
+      <a href="#services">Автоматизация</a><br>
+      <a href="#designs">Дизайны</a>
+    </div>
+    <div>
+      <h4>Компания</h4>
+      <a href="#examples">Примеры</a><br>
+      <a href="#designs">Дизайны</a><br>
+      <a href="#contact">Контакты</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 DigitalWeb. Все права защищены.</span>
+    <span>Сделано с ♥ в DigitalWeb</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-frame">
+    <button class="modal-close" id="modalClose">×</button>
+    <iframe id="modalFrame" src="about:blank"></iframe>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ---- bg canvas (particles) ----
+const bgCanvas=document.getElementById('bg-canvas');
+const bgCtx=bgCanvas.getContext('2d');
+let W,H,particles=[];
+function resizeBg(){W=bgCanvas.width=window.innerWidth;H=bgCanvas.height=window.innerHeight}
+resizeBg();window.addEventListener('resize',resizeBg);
+for(let i=0;i<90;i++)particles.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.6+0.4,a:Math.random()*0.5+0.2});
+function drawBg(){
+  bgCtx.clearRect(0,0,W,H);
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+    bgCtx.beginPath();bgCtx.arc(p.x,p.y,p.r,0,Math.PI*2);bgCtx.fillStyle=`rgba(124,92,255,${p.a})`;bgCtx.fill();
+  });
+  // connections
+  for(let i=0;i<particles.length;i++)for(let j=i+1;j<particles.length;j++){
+    const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y,d=Math.hypot(dx,dy);
+    if(d<120){bgCtx.strokeStyle=`rgba(34,211,238,${(1-d/120)*.15})`;bgCtx.lineWidth=.5;bgCtx.beginPath();bgCtx.moveTo(particles[i].x,particles[i].y);bgCtx.lineTo(particles[j].x,particles[j].y);bgCtx.stroke();}
+  }
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+
+// ---- hero 3D ----
+const hc=document.getElementById('hero-canvas');
+const renderer=new THREE.WebGLRenderer({canvas:hc,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(50,1,0.1,100);camera.position.z=5;
+function resizeHero(){const r=hc.getBoundingClientRect();renderer.setSize(r.width,r.height);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}
+resizeHero();window.addEventListener('resize',resizeHero);
+// torus knot
+const geo=new THREE.TorusKnotGeometry(1.1,0.35,120,16);
+const mat=new THREE.MeshStandardMaterial({color:0x7c5cff,metalness:0.7,roughness:0.2,emissive:0x220044,emissiveIntensity:0.4});
+const mesh=new THREE.Mesh(geo,mat);scene.add(mesh);
+// wireframe
+const wgeo=new THREE.TorusKnotGeometry(1.15,0.38,80,12);
+const wmat=new THREE.MeshBasicMaterial({color:0x22d3ee,wireframe:true,transparent:true,opacity:0.25});
+const wmesh=new THREE.Mesh(wgeo,wmat);scene.add(wmesh);
+// lights
+scene.add(new THREE.AmbientLight(0xffffff,0.4));
+const pl1=new THREE.PointLight(0x7c5cff,2,10);pl1.position.set(3,3,3);scene.add(pl1);
+const pl2=new THREE.PointLight(0x22d3ee,2,10);pl2.position.set(-3,-2,2);scene.add(pl2);
+const pl3=new THREE.PointLight(0xff4d8d,1.5,10);pl3.position.set(0,0,4);scene.add(pl3);
+let mx=0,my=0;
+window.addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2});
+function animHero(){requestAnimationFrame(animHero);
+  mesh.rotation.x+=0.003+my*0.002;mesh.rotation.y+=0.005+mx*0.002;
+  wmesh.rotation.x=mesh.rotation.x;wmesh.rotation.y=mesh.rotation.y;
+  mesh.position.x=mx*0.3;mesh.position.y=-my*0.3;
+  wmesh.position.x=mesh.position.x;wmesh.position.y=mesh.position.y;
+  renderer.render(scene,camera);
+}
+animHero();
+
+// ---- gallery data ----
+const simple=[
+ {id:1,title:'Zurich Corporate Pro',desc:'Корпоративный бизнес-сайт',colors:['#1e3a8a','#fff','#f59e0b']},
+ {id:2,title:'Berlin Tech Launch',desc:'Запуск стартапа, tech',colors:['#0f172a','#6366f1','#22d3ee']},
+ {id:3,title:'EuroPay App Landing',desc:'SaaS / мобильное приложение',colors:['#4f46e5','#fff','#fbbf24']},
+ {id:4,title:'Sorbonne E-Learning',desc:'Образовательный портал',colors:['#7c3aed','#fff','#f472b6']},
+ {id:5,title:'Danish Dental Care',desc:'Медицина, стоматология',colors:['#0891b2','#fff','#34d399']},
+ {id:6,title:'Vienna Café & Bistro',desc:'Ресторан, кафе',colors:['#78350f','#fef3c7','#f59e0b']},
+ {id:7,title:'Icelandic Photo Gallery',desc:'Фотогалерея, портфолио',colors:['#111','#fff','#f59e0b']},
+ {id:8,title:'Stockholm Dev Portfolio',desc:'Портфолио разработчика',colors:['#0f172a','#22d3ee','#a78bfa']},
+ {id:9,title:'Iberian Property Listings',desc:'Недвижимость, листинги',colors:['#1e293b','#f59e0b','#fff']},
+ {id:10,title:'Copenhagen Journal',desc:'Блог, журнал',colors:['#fafafa','#111','#7c5cff']},
+];
+const advanced=[
+ {id:1,title:'3D Coverflow',desc:'3D-карусель, perspective',colors:['#0f172a','#8b5cf6','#22d3ee']},
+ {id:2,title:'Neural Glass',desc:'Кибер-стекло, glow',colors:['#0a0a0f','#a855f7','#22d3ee']},
+ {id:3,title:'NOIR Fashion',desc:'Мода, dark editorial',colors:['#000','#fff','#ec4899']},
+ {id:4,title:'PRISM FLUX',desc:'3D coverflow, частицы',colors:['#0a0a0f','#8b5cf6','#22d3ee']},
+ {id:5,title:'NexaVerse',desc:'Glassmorphism, digital',colors:['#0f172a','#3b82f6','#a78bfa']},
+ {id:6,title:'Amber Folio',desc:'3D coverflow, perspective',colors:['#0a0a0a','#f59e0b','#fff']},
+ {id:7,title:'Nexus System',desc:'Z-depth scroll-stacking',colors:['#18181b','#bef264','#fff']},
+ {id:8,title:'HELIX DRIFT',desc:'Спиральная галерея',colors:['#0a0a0a','#22d3ee','#fff']},
+ {id:9,title:'The Kinetic',desc:'Elastic string, 3D slices',colors:['#0a0a0a','#facc15','#fff']},
+ {id:10,title:'The Machina',desc:'Bi-dir scroll, 3D carousel',colors:['#050505','#22d3ee','#ef4444']},
+];
+
+function makeThumb(colors){
+  const c=colors;
+  return `<div class="th" style="background:${c[0]};display:flex;flex-direction:column;gap:4px;padding:8px">
+    <div style="display:flex;gap:4px;align-items:center">
+      <div style="width:8px;height:8px;border-radius:2px;background:${c[2]}"></div>
+      <div style="flex:1;height:4px;border-radius:2px;background:${c[1]};opacity:.5"></div>
+      <div style="width:24px;height:4px;border-radius:2px;background:${c[1]};opacity:.3"></div>
+    </div>
+    <div style="height:30%;border-radius:4px;background:linear-gradient(135deg,${c[1]}33,${c[2]}55);display:flex;align-items:center;justify-content:center">
+      <div style="width:60%;height:6px;border-radius:3px;background:${c[1]};opacity:.8"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;flex:1">
+      <div style="border-radius:3px;background:${c[2]}22;border:1px solid ${c[2]}44"></div>
+      <div style="border-radius:3px;background:${c[1]}22;border:1px solid ${c[1]}44"></div>
+      <div style="border-radius:3px;background:${c[2]}22;border:1px solid ${c[2]}44"></div>
+    </div>
+    <div style="height:6px;border-radius:3px;background:${c[1]};opacity:.25"></div>
+  </div>`;
+}
+
+let currentTab='simple';
+function renderGallery(){
+  const g=document.getElementById('gallery');g.innerHTML='';
+  let items=[];
+  if(currentTab==='simple') items=simple.map(x=>({...x,type:'simple'}));
+  else if(currentTab==='advanced') items=advanced.map(x=>({...x,type:'advanced'}));
+  else items=[...simple.map(x=>({...x,type:'simple'})),...advanced.map(x=>({...x,type:'advanced'}))];
+  items.forEach((it,i)=>{
+    const num=String(it.id).padStart(2,'0');
+    const card=document.createElement('div');
+    card.className='card reveal';
+    card.innerHTML=`
+      <div class="card-thumb">${makeThumb(it.colors)}</div>
+      <span class="card-badge">${it.type==='simple'?'Простой':'Продвинутый'}</span>
+      <span class="card-num">${num}</span>
+      <div class="card-info"><h4>${it.title}</h4><p>${it.desc}</p></div>`;
+    card.addEventListener('click',()=>openModal(it));
+    g.appendChild(card);
+  });
+  // reveal
+  setTimeout(()=>{document.querySelectorAll('.card.reveal').forEach(el=>el.classList.add('in'));},50);
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');currentTab=t.dataset.tab;renderGallery();}));
+renderGallery();
+
+let modalOpen=false;
+function openModal(it){
+  const m=document.getElementById('modal');const f=document.getElementById('modalFrame');
+  const id=String(it.id).padStart(2,'0');
+  const src = it.type==='advanced' ? `variants/advanced-${id}/index.html` : `variants/simple-${id}.html`;
+  f.src=src;
+  m.classList.add('open');
+  modalOpen=true;
+  try{history.pushState({modal:true},'');}catch(e){}
+}
+document.getElementById('modalClose').addEventListener('click',()=>closeModal(false));
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal(false);});
+function closeModal(fromPop){
+  const m=document.getElementById('modal');m.classList.remove('open');
+  setTimeout(()=>{document.getElementById('modalFrame').src='about:blank';},300);
+  if(modalOpen && !fromPop){ modalOpen=false; try{history.back();}catch(e){} }
+  else { modalOpen=false; }
+}
+window.addEventListener('popstate',()=>{ if(modalOpen){ closeModal(true); } });
+
+// mobile burger
+const burger=document.getElementById('burger');
+const mm=document.getElementById('mobileMenu');
+if(burger){burger.addEventListener('click',()=>{mm.style.display=mm.style.display==='block'?'none':'block';});mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.style.display='none';}));}
+// show burger on mobile
+function checkBurger(){if(window.innerWidth<=980){burger.style.display='grid';}else{burger.style.display='none';mm.style.display='none';}}
+checkBurger();window.addEventListener('resize',checkBurger);
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
