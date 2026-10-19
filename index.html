@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DigitalWeb — Дизайн-студия сайтов, ботов и автоматизации</title>
-<meta name="description" content="DigitalWeb — современные сайты, Telegram-боты, ИИ-помощники и автоматизация бизнеса. 20 вариантов дизайна на выбор.">
+<meta name="description" content="DigitalWeb — современные сайты, Telegram-боты, ИИ-помощники и автоматизация бизнеса. 60 вариантов дизайна на выбор.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -74,6 +74,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 section{position:relative;z-index:1;padding:100px 32px}
 .container{max-width:1320px;margin:0 auto}
 .section-head{margin-bottom:60px;max-width:720px}
+.section-head--slim{margin-bottom:26px}
 .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:var(--accent2);font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:10px}
 .eyebrow::before{content:'';width:24px;height:1px;background:var(--accent2)}
 .section-head h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,4vw,56px);font-weight:700;letter-spacing:-0.03em;line-height:1.05;margin-bottom:18px}
@@ -91,25 +92,24 @@ section{position:relative;z-index:1;padding:100px 32px}
 .svc .price .cur{color:var(--muted);font-size:14px}
 .svc .time{font-size:12px;color:var(--muted2);margin-top:6px}
 .svc .tag{position:absolute;top:18px;right:18px;font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(52,211,153,.12);color:var(--green);border:1px solid rgba(52,211,153,.25)}
-
-/* concept message */
-.concept{background:linear-gradient(180deg,var(--bg2),var(--bg));position:relative;overflow:hidden}
-.concept::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(124,92,255,.18),transparent 70%);pointer-events:none}
-.concept-card{max-width:880px;margin:0 auto;padding:48px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--border2);backdrop-filter:blur(10px);position:relative}
-.concept-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent)}
-.concept-card .welcome{font-size:26px;font-weight:700;margin-bottom:18px;font-family:'Space Grotesk',sans-serif}
-.concept-card .body{color:var(--muted);font-size:16px;line-height:1.7}
-.concept-card .body p{margin-bottom:14px}
-.concept-card .body ul{list-style:none;margin:14px 0}
-.concept-card .body ul li{padding:6px 0;display:flex;gap:10px;align-items:flex-start}
-.concept-card .body ul li::before{content:'•';color:var(--accent2);font-weight:700}
-.concept-card .sign{margin-top:24px;padding-top:24px;border-top:1px solid var(--border);font-weight:600;color:var(--accent2)}
+.svc .pick{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:9px 16px;border-radius:10px;background:rgba(124,92,255,.12);border:1px solid rgba(124,92,255,.3);color:#c9bfff;font-size:13px;font-weight:600;transition:all .2s}
+.svc .pick:hover{background:rgba(124,92,255,.22);color:#fff;transform:translateX(3px)}
+.svc .pick .n{font-size:11px;opacity:.7}
 
 /* gallery */
-.gallery-tabs{display:flex;gap:12px;margin-bottom:40px;flex-wrap:wrap}
-.tab{padding:12px 24px;border-radius:12px;background:var(--panel);border:1px solid var(--border);font-weight:500;font-size:14px;transition:all .2s}
-.tab.active{background:linear-gradient(135deg,var(--accent),#5a3fd4);border-color:transparent;box-shadow:0 8px 24px rgba(124,92,255,.35)}
-.tab:hover:not(.active){background:var(--panel2)}
+.gallery-tabs{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.filter-label{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted2);font-weight:600;width:100%;margin-bottom:2px}
+.chip{padding:10px 18px;border-radius:999px;background:var(--panel);border:1px solid var(--border);font-size:13px;font-weight:500;color:var(--muted);display:inline-flex;align-items:center;gap:8px;transition:all .2s;white-space:nowrap}
+.chip:hover{background:var(--panel2);color:var(--text)}
+.chip.active{background:linear-gradient(135deg,var(--accent),#5a3fd4);border-color:transparent;color:#fff;box-shadow:0 8px 24px rgba(124,92,255,.35)}
+.chip .cnt{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.12);color:inherit}
+.chip:not(.active) .cnt{background:rgba(255,255,255,.07);color:var(--muted)}
+.chip .price{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.02em}
+.chip.active .price{color:#ffe9a8}
+.filter-note{font-size:13px;color:var(--muted2);margin:-4px 0 20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.filter-note b{color:var(--text);font-weight:600}
+.empty-note{padding:40px;text-align:center;color:var(--muted);border:1px dashed var(--border2);border-radius:16px;display:none}
+.empty-note.show{display:block}
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .card{border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--border);position:relative;transition:all .35s;cursor:pointer}
 .card:hover{transform:translateY(-8px) scale(1.01);border-color:var(--border2);box-shadow:0 24px 60px rgba(0,0,0,.5)}
@@ -117,6 +117,8 @@ section{position:relative;z-index:1;padding:100px 32px}
 .card-thumb canvas,.card-thumb .preview{width:100%;height:100%}
 .card-info{padding:16px 18px}
 .card-info h4{font-size:15px;font-weight:600;margin-bottom:4px}
+.card-open{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;font-weight:600;color:var(--accent2);opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .25s}
+.card:hover .card-open{opacity:1;transform:translateX(0)}
 .card-info p{font-size:12px;color:var(--muted)}
 .card-badge{position:absolute;top:12px;left:12px;font-size:10px;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);border:1px solid var(--border2);text-transform:uppercase;letter-spacing:.08em}
 .card-num{position:absolute;bottom:12px;right:12px;font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;color:rgba(255,255,255,.15)}
@@ -129,13 +131,6 @@ section{position:relative;z-index:1;padding:100px 32px}
 .th-row{display:flex;gap:6px;margin-top:6px}
 .th-col{flex:1;border-radius:4px;height:100%}
 
-/* modal */
-.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.85);backdrop-filter:blur(12px)}
-.modal.open{display:flex}
-.modal-frame{width:96vw;height:92vh;border-radius:18px;overflow:hidden;border:1px solid var(--border2);background:#000;position:relative}
-.modal-frame iframe{width:100%;height:100%;border:0}
-.modal-close{position:absolute;top:14px;right:14px;z-index:5;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.7);border:1px solid var(--border2);color:#fff;font-size:20px;display:grid;place-items:center;backdrop-filter:blur(8px)}
-.modal-close:hover{background:var(--accent)}
 
 /* footer */
 .footer{padding:60px 32px 40px;border-top:1px solid var(--border);position:relative;z-index:1}
@@ -144,6 +139,27 @@ section{position:relative;z-index:1;padding:100px 32px}
 .footer p,.footer a{color:var(--muted);font-size:14px;line-height:1.8}
 .footer a:hover{color:var(--text)}
 .footer-bottom{max-width:1320px;margin:40px auto 0;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;color:var(--muted2);font-size:13px}
+
+/* примеры ботов и ИИ — диалоги */
+.ex{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ex-card{padding:26px;border-radius:20px;background:linear-gradient(180deg,var(--panel),transparent);border:1px solid var(--border);position:relative;transition:all .3s}
+.ex-card:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.ex-card.flash{border-color:var(--accent);box-shadow:0 0 0 2px rgba(124,92,255,.35),0 20px 50px rgba(0,0,0,.45)}
+.ex-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.ex-head .icon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,rgba(124,92,255,.2),rgba(34,211,238,.12));border:1px solid var(--border2);flex:none}
+.ex-head h3{font-size:19px;font-weight:600;margin-bottom:2px}
+.ex-head .sub{font-size:12px;color:var(--muted2)}
+.ex-head .price{margin-left:auto;text-align:right}
+.ex-head .price .amt{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700}
+.ex-head .price .cur{color:var(--muted);font-size:12px}
+.chat{display:flex;flex-direction:column;gap:10px}
+.msg{max-width:82%;padding:11px 15px;border-radius:16px;font-size:14px;line-height:1.5}
+.msg.bot{align-self:flex-start;background:var(--panel2);border:1px solid var(--border);border-bottom-left-radius:5px}
+.msg.user{align-self:flex-end;background:linear-gradient(135deg,var(--accent),#5a3fd4);color:#fff;border-bottom-right-radius:5px}
+.msg.sys{align-self:center;max-width:100%;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.28);color:var(--green);font-size:13px;text-align:center}
+.ex-foot{margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted2);flex-wrap:wrap}
+.ex-foot .price{color:var(--gold);font-weight:700}
+@media (max-width:900px){.ex{grid-template-columns:1fr}}
 
 /* reveal */
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
@@ -184,15 +200,29 @@ section{position:relative;z-index:1;padding:100px 32px}
 .price-card ul li::before{content:'✓';color:var(--green);font-weight:700}
 
 /* contact */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:22px;max-width:640px}
 .contact-form{display:flex;flex-direction:column;gap:14px}
 .contact-form input,.contact-form textarea{padding:16px 18px;border-radius:12px;background:var(--panel);border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:15px;outline:none;transition:border .2s}
 .contact-form input:focus,.contact-form textarea:focus{border-color:var(--accent)}
 .contact-form textarea{min-height:140px;resize:vertical}
-.contact-info{display:flex;flex-direction:column;gap:20px}
-.ci{padding:24px;border-radius:16px;background:var(--panel);border:1px solid var(--border)}
-.ci .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
-.ci .val{font-size:18px;font-weight:600}
+.contact-form .field{position:relative;display:flex;flex-direction:column;gap:0}
+.contact-form .field label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.contact-form .err{font-size:12px;color:var(--red,#ff6b6b);display:none;margin-top:6px}
+.contact-form .field.invalid .err{display:block}
+.contact-form .field.invalid input,.contact-form .field.invalid textarea{border-color:rgba(255,107,107,.6)}
+.contact-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.contact-form button[type=submit]{justify-content:center}
+.contact-form button[disabled]{opacity:.65;pointer-events:none}
+.form-status{display:none;padding:14px 16px;border-radius:12px;font-size:14px;line-height:1.5}
+.form-status.show{display:block}
+.form-status.ok{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);color:#8ef0c6}
+.form-status.err{background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.3);color:#ffb3b3}
+.form-status a{color:var(--accent2);text-decoration:underline}
+.form-pick{font-size:12px;color:var(--muted2);margin-top:-2px}
+.form-pick b{color:var(--accent2);font-weight:600}
+.contact-mail{margin:0;font-size:13px;color:var(--muted2)}
+.contact-mail a{color:var(--muted);border-bottom:1px solid var(--border2);transition:color .2s,border-color .2s}
+.contact-mail a:hover{color:var(--text);border-bottom-color:var(--muted)}
 @media (max-width:980px){.contact-grid{grid-template-columns:1fr}.pricing{grid-template-columns:1fr}}
 </style>
 </head>
@@ -206,9 +236,8 @@ section{position:relative;z-index:1;padding:100px 32px}
       <a href="#services">Услуги</a>
       <a href="#examples">Примеры</a>
       <a href="#designs">Дизайны</a>
-      <a href="#contact">Контакты</a>
     </div>
-    <a class="nav-cta" href="#contact">Обсудить проект</a>
+    <a class="nav-cta" href="https://www.instagram.com/digitalweb802?exln=MXJodDU5eWlrNXZ2eg%3D%3D&utm_source=qr" target="_blank" rel="noopener">Обсудить проект</a>
     <button class="nav-burger" id="burger" aria-label="Меню" style="display:none;width:40px;height:40px;border-radius:10px;background:var(--panel2);border:1px solid var(--border2);color:#fff;font-size:20px">☰</button>
   </div>
 </nav>
@@ -216,7 +245,6 @@ section{position:relative;z-index:1;padding:100px 32px}
   <a href="#services" style="display:block;padding:12px 0;color:var(--muted)">Услуги</a>
   <a href="#examples" style="display:block;padding:12px 0;color:var(--muted)">Примеры</a>
   <a href="#designs" style="display:block;padding:12px 0;color:var(--muted)">Дизайны</a>
-  <a href="#contact" style="display:block;padding:12px 0;color:var(--muted)">Контакты</a>
 </div>
 
 <section class="hero">
@@ -224,13 +252,13 @@ section{position:relative;z-index:1;padding:100px 32px}
     <div>
       <div class="hero-badge"><span class="dot"></span>Доступны для новых проектов</div>
       <h1>Создаём сайты,<br>которые <span class="grad">продают</span><br>и запоминаются</h1>
-      <p class="lead">DigitalWeb — современные сайты, Telegram-боты, ИИ-помощники и автоматизация бизнеса. Покажем 20 вариантов дизайна: от минимализма до 3D-пространств.</p>
+      <p class="lead">DigitalWeb — современные сайты, Telegram-боты, ИИ-помощники и автоматизация бизнеса. Покажем 60 вариантов дизайна: от минимализма до 3D-пространств.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#designs">Смотреть дизайны →</a>
-        <a class="btn btn-ghost" href="#concept">Наш концепт</a>
+        <a class="btn btn-ghost" href="#services">Наши услуги</a>
       </div>
       <div class="hero-stats">
-        <div class="stat"><div class="num">20</div><div class="lbl">вариантов дизайна</div></div>
+        <div class="stat"><div class="num" id="totalDesigns">60</div><div class="lbl">вариантов дизайна</div></div>
         <div class="stat"><div class="num">24/7</div><div class="lbl">ИИ-помощник</div></div>
         <div class="stat"><div class="num">3д</div><div class="lbl">3D-визуализация</div></div>
       </div>
@@ -256,15 +284,15 @@ section{position:relative;z-index:1;padding:100px 32px}
       <p>Подбираем решения под ваши задачи — от простой визитки до сложной автоматизации и ИИ.</p>
     </div>
     <div class="services">
-      <div class="svc reveal"><div class="icon">🌐</div><h3>Сайт-визитка</h3><p>Одна страница: кто вы, что делаете, контакты, кнопка «Связаться».</p><div class="price"><span class="amt">$5</span><span class="cur">USD</span></div><div class="time">⏱ 1/2 часа</div><span class="tag">Быстро</span></div>
-      <div class="svc reveal"><div class="icon">📄</div><h3>Сайт до 5 страниц</h3><p>Услуги, цены, о нас, контакты и форма заявки. Заявки приходят в Telegram или на почту.</p><div class="price"><span class="amt">$10</span><span class="cur">USD</span></div><div class="time">⏱ 2/3 часа</div></div>
-      <div class="svc reveal"><div class="icon">📅</div><h3>Сайт с онлайн-записью</h3><p>Клиент сам выбирает время и записывается, вы получаете уведомление.</p><div class="price"><span class="amt">$30</span><span class="cur">USD</span></div><div class="time">⏱ 2 дня</div><span class="tag">Популярно</span></div>
-      <div class="svc reveal"><div class="icon">💬</div><h3>Telegram-бот «Меню и вопросы»</h3><p>Отвечает на частые вопросы: цены, адрес, график работы.</p><div class="price"><span class="amt">$5</span><span class="cur">USD</span></div><div class="time">⏱ 1/2 часа</div></div>
-      <div class="svc reveal"><div class="icon">🤖</div><h3>Telegram-бот записи</h3><p>Клиенты записываются сами, бот напоминает им о визите.</p><div class="price"><span class="amt">$10</span><span class="cur">USD</span></div><div class="time">⏱ 1 день</div></div>
-      <div class="svc reveal"><div class="icon">🧠</div><h3>ИИ-помощник</h3><p>Отвечает клиентам вместо вас 24/7, знает ваши услуги и цены.</p><div class="price"><span class="amt">$15</span><span class="cur">USD</span></div><div class="time">⏱ 2 дня</div><span class="tag">Хит</span></div>
-      <div class="svc reveal"><div class="icon">⚙️</div><h3>Автоматизация</h3><p>Заявки сами попадают в таблицу, вам приходят уведомления, переносить данные вручную не нужно.</p><div class="price"><span class="amt">$10</span><span class="cur">USD</span></div><div class="time">⏱ 1 день</div></div>
-      <div class="svc reveal"><div class="icon">🎨</div><h3>Дизайн и брендинг</h3><p>Логотипы, баннеры, тексты, фирменный стиль для вашего проекта.</p><div class="price"><span class="amt">$15</span><span class="cur">USD</span></div><div class="time">⏱ по договорённости</div></div>
-      <div class="svc reveal"><div class="icon">🔧</div><h3>Доработка сайтов</h3><p>Исправление, оптимизация, подключение домена и хостинга, размещение.</p><div class="price"><span class="amt">$10</span><span class="cur">USD</span></div><div class="time">⏱ от 1 дня</div></div>
+      <div class="svc reveal"><div class="icon">🌐</div><h3>Сайт-визитка</h3><p>Одна страница: кто вы, что делаете, контакты, кнопка «Связаться».</p><div class="price"><span class="amt">$5</span><span class="cur">USD</span></div><div class="time">⏱ 1/2 часа</div><span class="tag">Быстро</span><a class="pick" href="#designs" data-pick="visitka">Смотреть примеры <span class="n" data-n="visitka">30 дизайнов</span> →</a></div>
+      <div class="svc reveal"><div class="icon">📄</div><h3>Сайт до 5 страниц</h3><p>Услуги, цены, о нас, контакты и форма заявки. Заявки приходят в Telegram или на почту.</p><div class="price"><span class="amt">$10</span><span class="cur">USD</span></div><div class="time">⏱ 2/3 часа</div><a class="pick" href="#designs" data-pick="pages5">Смотреть примеры <span class="n" data-n="pages5">30 дизайнов</span> →</a></div>
+      <div class="svc reveal"><div class="icon">📅</div><h3>Сайт с онлайн-записью</h3><p>Клиент сам выбирает время и записывается, вы получаете уведомление.</p><div class="price"><span class="amt">$30</span><span class="cur">USD</span></div><div class="time">⏱ 2 дня</div><span class="tag">Популярно</span><a class="pick" href="#designs" data-pick="booking">Смотреть примеры <span class="n" data-n="booking">13 дизайнов</span> →</a></div>
+      <div class="svc reveal"><div class="icon">💬</div><h3>Telegram-бот «Меню и вопросы»</h3><p>Отвечает на частые вопросы: цены, адрес, график работы.</p><div class="price"><span class="amt">$5</span><span class="cur">USD</span></div><div class="time">⏱ 1/2 часа</div><a class="pick" href="#ex-menu">Смотреть пример →</a></div>
+      <div class="svc reveal"><div class="icon">🤖</div><h3>Telegram-бот записи</h3><p>Клиенты записываются сами, бот напоминает им о визите.</p><div class="price"><span class="amt">$10</span><span class="cur">USD</span></div><div class="time">⏱ 1 день</div><a class="pick" href="#ex-booking">Смотреть пример →</a></div>
+      <div class="svc reveal"><div class="icon">🧠</div><h3>ИИ-помощник</h3><p>Отвечает клиентам вместо вас 24/7, знает ваши услуги и цены.</p><div class="price"><span class="amt">$15</span><span class="cur">USD</span></div><div class="time">⏱ 2 дня</div><span class="tag">Хит</span><a class="pick" href="#ex-ai">Смотреть пример →</a></div>
+      <div class="svc reveal"><div class="icon">⚙️</div><h3>Автоматизация</h3><p>Заявки сами попадают в таблицу, вам приходят уведомления, переносить данные вручную не нужно.</p><div class="price"><span class="amt">$10</span><span class="cur">USD</span></div><div class="time">⏱ 1 день</div><a class="pick" href="#ex-automation">Смотреть пример →</a></div>
+      <div class="svc reveal"><div class="icon">🎨</div><h3>Дизайн и брендинг</h3><p>Логотипы, баннеры, тексты, фирменный стиль для вашего проекта.</p><div class="price"><span class="amt">$15</span><span class="cur">USD</span></div><div class="time">⏱ по договорённости</div><a class="pick" href="#designs" data-pick="all">Смотреть все дизайны <span class="n">60</span> →</a></div>
+      <div class="svc reveal"><div class="icon">🔧</div><h3>Доработка сайтов</h3><p>Исправление, оптимизация, подключение домена и хостинга, размещение.</p><div class="price"><span class="amt">$10</span><span class="cur">USD</span></div><div class="time">⏱ от 1 дня</div><a class="pick" href="https://www.instagram.com/digitalweb802?exln=MXJodDU5eWlrNXZ2eg%3D%3D&utm_source=qr" target="_blank" rel="noopener">Обсудить задачу →</a></div>
     </div>
   </div>
 </section>
@@ -276,16 +304,74 @@ section{position:relative;z-index:1;padding:100px 32px}
       <h2>Telegram-боты<br>и ИИ в действии</h2>
       <p>Реальные сценарии, которые мы реализуем для клиентов.</p>
     </div>
-    <div class="services">
-      <div class="svc reveal"><div class="icon">💬</div><h3>Бот «Меню и вопросы»</h3><p>Клиент: «Какие цены?» → Бот: «Визитка $5, до 5 страниц $10...» → Клиент: «Адрес?» → Бот: «ул. Примерная 10, 9:00–21:00»</p><div class="price"><span class="amt">$5</span><span class="cur">USD</span></div><div class="time">⏱ 1/2 часа</div></div>
-      <div class="svc reveal"><div class="icon">📅</div><h3>Бот записи</h3><p>Клиент: «Записаться» → Бот: «Выберите дату» → Клиент: «19.10, 15:00» → Бот: «✅ Запись подтверждена! Напомним за день»</p><div class="price"><span class="amt">$10</span><span class="cur">USD</span></div><div class="time">⏱ 1 день</div></div>
-      <div class="svc reveal"><div class="icon">🧠</div><h3>ИИ-помощник 24/7</h3><p>Клиент: «Делаете интернет-магазины?» → ИИ: «Да! От $50, 5–7 дней. Вот 3 примера →»</p><div class="price"><span class="amt">$15</span><span class="cur">USD</span></div><div class="time">⏱ 2 дня</div><span class="tag">Хит</span></div>
-      <div class="svc reveal"><div class="icon">⚙️</div><h3>Автоматизация</h3><p>Заявка с сайта → Google Sheets → уведомление в Telegram → авто-ответ клиенту. Ручной труд: 0 минут.</p><div class="price"><span class="amt">$10</span><span class="cur">USD</span></div><div class="time">⏱ 1 день</div></div>
+    <div class="ex">
+      <div class="ex-card reveal" id="ex-menu">
+        <div class="ex-head">
+          <div class="icon">💬</div>
+          <div><h3>Бот «Меню и вопросы»</h3><div class="sub">Telegram · отвечает на частые вопросы</div></div>
+          <div class="price"><span class="amt">$5</span> <span class="cur">USD</span><div class="sub">⏱ 1/2 часа</div></div>
+        </div>
+        <div class="chat">
+          <div class="msg user">Какие цены?</div>
+          <div class="msg bot">Визитка — $5, до 5 страниц — $10, с онлайн-записью — $30. Что подсказать?</div>
+          <div class="msg user">Адрес и график?</div>
+          <div class="msg bot">ул. Примерная, 10. Ежедневно 9:00–21:00. Записать вас?</div>
+          <div class="msg sys">✅ Заявка отправлена в Telegram, менеджер ответит за час</div>
+        </div>
+        <div class="ex-foot"><span>Отвечает на частые вопросы: цены, адрес, график работы</span></div>
+      </div>
+
+      <div class="ex-card reveal" id="ex-booking">
+        <div class="ex-head">
+          <div class="icon">📅</div>
+          <div><h3>Бот записи</h3><div class="sub">Telegram · клиент записывается сам</div></div>
+          <div class="price"><span class="amt">$10</span> <span class="cur">USD</span><div class="sub">⏱ 1 день</div></div>
+        </div>
+        <div class="chat">
+          <div class="msg user">Записаться</div>
+          <div class="msg bot">Выберите дату и время:</div>
+          <div class="msg bot">19.10 — 13:00 · 15:00 · 17:00<br>20.10 — 11:00 · 14:00</div>
+          <div class="msg user">19.10, 15:00</div>
+          <div class="msg bot">Готово! Запись на 19 октября в 15:00. Напомним за день.</div>
+          <div class="msg sys">✅ Напоминание и запись в календарь — автоматически</div>
+        </div>
+        <div class="ex-foot"><span>Клиенты записываются сами, бот напоминает им о визите</span></div>
+      </div>
+
+      <div class="ex-card reveal" id="ex-ai">
+        <div class="ex-head">
+          <div class="icon">🧠</div>
+          <div><h3>ИИ-помощник 24/7</h3><div class="sub">Отвечает вместо вас в любое время</div></div>
+          <div class="price"><span class="amt">$15</span> <span class="cur">USD</span><div class="sub">⏱ 2 дня</div></div>
+        </div>
+        <div class="chat">
+          <div class="msg user">Делаете интернет-магазины?</div>
+          <div class="msg bot">Да! От $50, 5–7 дней. Вот 3 примера ↓<br>• Каталог с фильтрами и корзиной<br>• Оплата и доставка<br>• Админка для заказов</div>
+          <div class="msg user">Сколько стоит доработка?</div>
+          <div class="msg bot">Доработка — от $10, сроки 1 день. Собрать смету?</div>
+          <div class="msg sys">✅ Ответ за 2 секунды, без выходных</div>
+        </div>
+        <div class="ex-foot"><span>Знает ваши услуги и цены, отвечает как менеджер</span></div>
+      </div>
+
+      <div class="ex-card reveal" id="ex-automation">
+        <div class="ex-head">
+          <div class="icon">⚙️</div>
+          <div><h3>Автоматизация</h3><div class="sub">Заявка → таблица → уведомление</div></div>
+          <div class="price"><span class="amt">$10</span> <span class="cur">USD</span><div class="sub">⏱ 1 день</div></div>
+        </div>
+        <div class="chat">
+          <div class="msg user">Заявка с сайта</div>
+          <div class="msg bot">→ Google Sheets: строка добавлена<br>→ Telegram: уведомление менеджеру<br>→ Клиенту: авто-ответ «Вам ответят в течение часа»</div>
+          <div class="msg sys">✅ Ручной труд: 0 минут</div>
+        </div>
+        <div class="ex-foot"><span>Данные переносятся без вас — только уведомления</span></div>
+      </div>
     </div>
     <div class="reveal" style="margin-top:40px;padding:28px;border-radius:18px;background:var(--panel);border:1px solid var(--border)">
       <h3 style="margin-bottom:14px">✅ Почему нам доверяют</h3>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;color:var(--muted);font-size:14px">
-        <div>✓ Реальные проекты, не шаблоны</div><div>✓ Код пишем сами, без конструкторов</div><div>✓ Фиксированная цена и сроки</div><div>✓ Исходники передаём клиенту</div><div>✓ Поддержка 30 дней бесплатно</div><div>✓ Ответ в Telegram за час</div>
+        <div>✓ Реальные проекты, не шаблоны</div><div>✓ Код пишем сами, без конструкторов</div><div>✓ Фиксированная цена и сроки</div><div>✓ Исходники передаём клиенту</div><div>✓ Поддержка 30 дней бесплатно</div><div>✓ Ответ по почте за час</div>
       </div>
     </div>
   </div>
@@ -295,41 +381,27 @@ section{position:relative;z-index:1;padding:100px 32px}
   <div class="container">
     <div class="section-head reveal">
       <div class="eyebrow">Каталог дизайнов</div>
-      <h2>20 вариантов<br>оформления</h2>
-      <p>Не просто смена цветов — каждая страница это отдельная концепция: от чистого минимализма до 3D-пространств с анимацией скролла. Нажмите на карточку, чтобы открыть полный превью.</p>
+      <h2><span id="designsTotal">60</span> вариантов<br>оформления</h2>
+      <p>Не просто смена цветов — каждая страница это отдельная концепция: от чистого минимализма до 3D-пространств с анимацией скролла. Выберите нужный пакет услуг в фильтре — покажем только подходящие дизайны. Нажмите на карточку — откроется полная страница дизайна, вернуться можно кнопкой в левом верхнем углу.</p>
     </div>
     <div class="gallery-tabs">
-      <button class="tab active" data-tab="simple">Простые (10)</button>
-      <button class="tab" data-tab="advanced">Продвинутые (10)</button>
-      <button class="tab" data-tab="all">Все (20)</button>
+      <div class="filter-label">Пакет услуги</div>
+      <button class="chip active" data-pkg="all">Все дизайны <span class="cnt" data-cnt="all">60</span></button>
+      <button class="chip" data-pkg="visitka">🌐 Сайт-визитка <span class="price">$5</span> <span class="cnt" data-cnt="visitka">30</span></button>
+      <button class="chip" data-pkg="pages5">📄 Сайт до 5 страниц <span class="price">$10</span> <span class="cnt" data-cnt="pages5">30</span></button>
+      <button class="chip" data-pkg="booking">📅 С онлайн-записью <span class="price">$30</span> <span class="cnt" data-cnt="booking">13</span></button>
+      <div class="filter-label" style="margin-top:14px">Особенности дизайна</div>
+      <button class="chip active" data-feat="all">Любая <span class="cnt" data-cnt="f-all">60</span></button>
+      <button class="chip" data-feat="premium">⚡ 3D и анимации <span class="cnt" data-cnt="premium">25</span></button>
+      <button class="chip" data-feat="shop">🛒 С магазином <span class="cnt" data-cnt="shop">10</span></button>
     </div>
+    <div class="filter-note" id="filterNote"></div>
     <div class="gallery" id="gallery"></div>
+    <div class="empty-note" id="emptyNote">По этому пакету пока нет готовых дизайнов — напишите нам, соберём под вас.</div>
   </div>
 </section>
 
-<section id="contact">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">Контакты</div>
-      <h2>Обсудим ваш проект</h2>
-      <p>Опишите задумку — подберём решение и отправим предложение.</p>
-    </div>
-    <div class="contact-grid">
-      <form class="contact-form" onsubmit="event.preventDefault();alert('Спасибо! Мы свяжемся с вами.');">
-        <input type="text" placeholder="Ваше имя" required>
-        <input type="tel" placeholder="Телефон / Telegram" required>
-        <textarea placeholder="Расскажите о проекте..."></textarea>
-        <button class="btn btn-primary" type="submit">Отправить заявку →</button>
-      </form>
-      <div class="contact-info">
-        <div class="ci"><div class="lbl">Telegram</div><div class="val">@DigitalWeb</div></div>
-        <div class="ci"><div class="lbl">Email</div><div class="val">digitalifoundry@gmail.com</div></div>
-        <div class="ci"><div class="lbl">Время ответа</div><div class="val">до 1 часа</div></div>
-        <div class="ci"><div class="lbl">Работаем</div><div class="val">24/7 онлайн</div></div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <footer class="footer">
   <div class="footer-inner">
@@ -348,7 +420,6 @@ section{position:relative;z-index:1;padding:100px 32px}
       <h4>Компания</h4>
       <a href="#examples">Примеры</a><br>
       <a href="#designs">Дизайны</a><br>
-      <a href="#contact">Контакты</a>
     </div>
   </div>
   <div class="footer-bottom">
@@ -357,18 +428,14 @@ section{position:relative;z-index:1;padding:100px 32px}
   </div>
 </footer>
 
-<div class="modal" id="modal">
-  <div class="modal-frame">
-    <button class="modal-close" id="modalClose">×</button>
-    <iframe id="modalFrame" src="about:blank"></iframe>
-  </div>
-</div>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 // ---- bg canvas (particles) ----
+(function(){
+try{
 const bgCanvas=document.getElementById('bg-canvas');
 const bgCtx=bgCanvas.getContext('2d');
+if(!bgCtx)throw new Error('2d context unavailable');
 let W,H,particles=[];
 function resizeBg(){W=bgCanvas.width=window.innerWidth;H=bgCanvas.height=window.innerHeight}
 resizeBg();window.addEventListener('resize',resizeBg);
@@ -388,9 +455,14 @@ function drawBg(){
   requestAnimationFrame(drawBg);
 }
 drawBg();
+}catch(e){console.warn('bg particles disabled:',e.message);}
+})();
 
 // ---- hero 3D ----
+(function(){
+try{
 const hc=document.getElementById('hero-canvas');
+if(!hc||typeof THREE==='undefined')throw new Error('three.js unavailable');
 const renderer=new THREE.WebGLRenderer({canvas:hc,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 const scene=new THREE.Scene();
@@ -420,33 +492,78 @@ function animHero(){requestAnimationFrame(animHero);
   renderer.render(scene,camera);
 }
 animHero();
+}catch(e){console.warn('3D hero disabled:',e.message);document.getElementById('hero-canvas')?.remove();}
+})();
 
 // ---- gallery data ----
 const simple=[
- {id:1,title:'Zurich Corporate Pro',desc:'Корпоративный бизнес-сайт',colors:['#1e3a8a','#fff','#f59e0b']},
- {id:2,title:'Berlin Tech Launch',desc:'Запуск стартапа, tech',colors:['#0f172a','#6366f1','#22d3ee']},
- {id:3,title:'EuroPay App Landing',desc:'SaaS / мобильное приложение',colors:['#4f46e5','#fff','#fbbf24']},
- {id:4,title:'Sorbonne E-Learning',desc:'Образовательный портал',colors:['#7c3aed','#fff','#f472b6']},
- {id:5,title:'Danish Dental Care',desc:'Медицина, стоматология',colors:['#0891b2','#fff','#34d399']},
- {id:6,title:'Vienna Café & Bistro',desc:'Ресторан, кафе',colors:['#78350f','#fef3c7','#f59e0b']},
- {id:7,title:'Icelandic Photo Gallery',desc:'Фотогалерея, портфолио',colors:['#111','#fff','#f59e0b']},
- {id:8,title:'Stockholm Dev Portfolio',desc:'Портфолио разработчика',colors:['#0f172a','#22d3ee','#a78bfa']},
- {id:9,title:'Iberian Property Listings',desc:'Недвижимость, листинги',colors:['#1e293b','#f59e0b','#fff']},
- {id:10,title:'Copenhagen Journal',desc:'Блог, журнал',colors:['#fafafa','#111','#7c5cff']},
+ {id:1,title:'Zurich Corporate Pro',desc:'Корпоративный сайт для консалтинга: стратегия, трансформация и digital-консалтинг для топ-менеджмента.',colors:['#0f172a','#f8fafc','#d4af37'],pkg:["visitka"]},
+ {id:2,title:'Berlin Tech Launch',desc:'Лендинг SaaS-платформы: запуск, масштабирование и автоматизация инфраструктуры в одном консоли.',colors:['#0f172a','#e2e8f0','#7c3aed'],pkg:["visitka"]},
+ {id:3,title:'EuroPay App Landing',desc:'Лендинг финтех-приложения с акцентом на AI-ускорение и показатели доверия пользователей.',colors:['#07070a','#ffffff','#10b981'],pkg:["visitka"]},
+ {id:4,title:'Sorbonne E-Learning',desc:'Образовательный портал с каталогом экспертных курсов по коду, дизайну и маркетингу.',colors:['#0f172a','#f8fafc','#f59e0b'],pkg:["visitka"]},
+ {id:5,title:'Danish Dental Care',desc:'Сайт стоматологической клиники: услуги, прозрачные цены и онлайн-запись на приём.',colors:['#3d1318','#ffffff','#f08a9b'],pkg:["visitka", "booking", "premium"]},
+ {id:6,title:'Vienna Café & Bistro',desc:'Сайт кафе и ресторана с авторским меню, галереей интерьера и онлайн-заказом.',colors:['#3e2e2a','#faf6f0','#c96f53'],pkg:["visitka", "booking", "shop"]},
+ {id:7,title:'Icelandic Photo Gallery',desc:'Фотогалерея с категориями работ: природа, портрет, улица и архитектура.',colors:['#0c0c0c','#ffffff','#ffb37e'],pkg:["visitka", "booking"]},
+ {id:8,title:'Stockholm Dev Portfolio',desc:'Портфолио веб-разработчика: проекты, стек, опыт и репозитории с исходным кодом.',colors:['#0f172a','#f8fafc','#10b981'],pkg:["visitka"]},
+ {id:9,title:'Iberian Property Listings',desc:'Каталог элитной недвижимости с картой объектов, описанием резиденций и брокерским порталом.',colors:['#0a2218','#f8fafc','#c5a059'],pkg:["visitka"]},
+ {id:10,title:'Copenhagen Journal',desc:'Минималистичный журнал со статьями о дизайне, философии и культуре медленного темпа.',colors:['#121211','#ebe8e2','#4b8e6a'],pkg:["visitka"]},
+ {id:11,title:'Milan Fashion Store',desc:'Интернет-магазин одежды с каталогом, фильтрами, корзиной и быстрым оформлением заказа.',colors:['#0f172a','#e2e8f0','#c34a4a'],pkg:["visitka", "booking", "shop"]},
+ {id:12,title:'Amara Designer Boutique',desc:'Бутик авторской одежды с витриной коллекций, подбором образов и страницей бренда.',colors:['#1e1c1a','#e2e8f0','#b22222'],pkg:["visitka", "shop"]},
+ {id:13,title:'L\'Élixir Parfumerie',desc:'Магазин парфюмерии с карточками ароматов, историей дома и подбором по поводу.',colors:['#101014','#e2e8f0','#ff4a4a'],pkg:["visitka","shop"]},
+ {id:14,title:'Swiss Fine Dining',desc:'Ресторан высокой кухни с меню, бронированием стола и галереей блюд.',colors:['#0a0a0a','#ffffff','#8c7355'],pkg:["visitka", "booking"]},
+ {id:15,title:'Berlin Gym & Training',desc:'Сайт фитнес-клуба с расписанием тренировок, тарифами и онлайн-записью.',colors:['#121215','#e2e8f0','#ff5500'],pkg:["visitka", "booking"]},
+ {id:16,title:'Vienna Private Clinic',desc:'Сайт частной клиники с услугами, врачами и записью на приём онлайн.',colors:['#0f172a','#f8fafc','#0d9488'],pkg:["visitka", "booking"]},
+ {id:17,title:'Riviera Luxury Homes',desc:'Каталог элитной недвижимости с галереей объектов и заявкой на показ.',colors:['#0a0a0a','#ebd49b','#c5a059'],pkg:["visitka"]},
+ {id:18,title:'Brussels Modern Press',desc:'Современная онлайн-пресса: статьи, рубрики, авторы и подписка на рассылку.',colors:['#ffffff','#0f172a','#a78bfa'],pkg:["visitka"]},
+ {id:19,title:'Tuscany Wedding Photos',desc:'Свадебная фотогалерея с фотопортретами, слайд-шоу и таймлайном церемонии.',colors:['#2c2623','#faf8f5','#c5a880'],pkg:["visitka", "booking"]},
+ {id:20,title:'Amsterdam Marketing Hub',desc:'Агентский лендинг с услугами, кейсами, отзывами и формой брифа.',colors:['#0f172a','#f1f5f9','#4f46e5'],pkg:["visitka", "shop"]},
+ {id:21,title:'London Digital Agency',desc:'Агентский лендинг с кейсами, услугами и синим цифровым акцентом на белом.',colors:['#ffffff','#111116','#0066ff'],pkg:["visitka"]},
+ {id:22,title:'Zolve Plant Scan',desc:'Лендинг для сервиса сканирования растений: сканер, отчёты и лайфхаки по уходу.',colors:['#ecfccb','#18181b','#84cc16'],pkg:["visitka", "premium"]},
+ {id:23,title:'Axiom GT-X',desc:'Лендинг электромобиля с характеристиками, галереей и формой предзаказа.',colors:['#1a1a1a','#ffffff','#dfc15d'],pkg:["visitka", "premium"]},
+ {id:24,title:'Heidelberg Academy',desc:'Сайт учебного заведения с программами, преподавателями и адаптацией для школьников.',colors:['#faf9f6','#0f172a','#8a1538'],pkg:["visitka"]},
+ {id:25,title:'Meridian Ventures',desc:'Сайт венчурного фонда: портфолио, инвестиционные направления и партнёры.',colors:['#060c18','#eef2f7','#5f87b9'],pkg:["visitka", "premium"]},
+ {id:26,title:'Oslo Yoga Studio',desc:'Лендинг студии йоги с расписанием, инструкторами и записью на занятие.',colors:['#fcfaf6','#2f3e33','#d49d83'],pkg:["visitka", "booking"]},
+ {id:27,title:'Paris Creative Studio',desc:'Портфолио креативной студии с градиентной палитрой, проектами и услугами.',colors:['#0c0c10','#e2e8f0','#8b5cf6'],pkg:["visitka", "premium"]},
+ {id:28,title:'Munich Tech Shop',desc:'Интернет-магазин электроники с неоновыми акцентами, каталогом и корзиной.',colors:['#0f172a','#e2e8f0','#00f0ff'],pkg:["visitka", "shop"]},
+ {id:29,title:'Munich Cloud Dashboard',desc:'SaaS-дашборд облачной платформы: деплой, мониторинг и управление ресурсами.',colors:['#0f172a','#e2e8f0','#10b981'],pkg:["visitka"]},
+ {id:30,title:'Maison Doree',desc:'Одностраничный сайт ювелирного дома с галереей украшений и золотой палитрой.',colors:['#1c1c1c','#fffbf5','#d4a853'],pkg:["visitka","booking"],path:'variants/simple-30/index.html'},
 ];
 const advanced=[
- {id:1,title:'3D Coverflow',desc:'3D-карусель, perspective',colors:['#0f172a','#8b5cf6','#22d3ee']},
- {id:2,title:'Neural Glass',desc:'Кибер-стекло, glow',colors:['#0a0a0f','#a855f7','#22d3ee']},
- {id:3,title:'NOIR Fashion',desc:'Мода, dark editorial',colors:['#000','#fff','#ec4899']},
- {id:4,title:'PRISM FLUX',desc:'3D coverflow, частицы',colors:['#0a0a0f','#8b5cf6','#22d3ee']},
- {id:5,title:'NexaVerse',desc:'Glassmorphism, digital',colors:['#0f172a','#3b82f6','#a78bfa']},
- {id:6,title:'Amber Folio',desc:'3D coverflow, perspective',colors:['#0a0a0a','#f59e0b','#fff']},
- {id:7,title:'Nexus System',desc:'Z-depth scroll-stacking',colors:['#18181b','#bef264','#fff']},
- {id:8,title:'HELIX DRIFT',desc:'Спиральная галерея',colors:['#0a0a0a','#22d3ee','#fff']},
- {id:9,title:'The Kinetic',desc:'Elastic string, 3D slices',colors:['#0a0a0a','#facc15','#fff']},
- {id:10,title:'The Machina',desc:'Bi-dir scroll, 3D carousel',colors:['#050505','#22d3ee','#ef4444']},
+ {id:1,title:'3D Coverflow',desc:'Одностраничное портфолио с 3D-каруселью работ и плавными переходами между слайдами.',colors:['#1a1a2e','#ffffff','#764ba2'],pkg:["pages5", "premium"]},
+ {id:2,title:'Neural Glass',desc:'Нейроинтерфейс на glass-морфизме: визуализация нейросетей и заявления о квантовой обработке.',colors:['#0b0716','#ffffff','#ff69b4'],pkg:["pages5", "premium"]},
+ {id:3,title:'NOIR Fashion',desc:'Модный лендинг в чёрной эстетике с коллекциями, редакционными подборками и формой подписки.',colors:['#0a0a0a','#ffffff','#ff3366'],pkg:["pages5", "premium"]},
+ {id:4,title:'PRISM FLUX',desc:'Студия цифровых инноваций: преломляющая 3D-графика, метрики проектов и кейсы.',colors:['#0a0a0a','#ffffff','#ff3333'],pkg:["pages5", "booking", "premium"]},
+ {id:5,title:'NexaVerse',desc:'Агентство цифровых решений с заставкой-инициализатором, блоком услуг и портфолио работ.',colors:['#050508','#ffffff','#00f0ff'],pkg:["pages5", "premium"]},
+ {id:6,title:'Amber Folio',desc:'Тёмное фотопортфолио в янтарной палитре с избранными работами и историями съёмок.',colors:['#0a0a0a','#ffffff','#f39c12'],pkg:["pages5", "premium"]},
+ {id:7,title:'Nexus System',desc:'Промышленный техно-шаблон о модульных вычислительных системах: конфигурация, железо и точность.',colors:['#0d0e15','#f4f5f6','#d1ff00'],pkg:["pages5"]},
+ {id:8,title:'HELIX DRIFT',desc:'Аэроархив Гонконга: снимки с дрона по крышам, гавани и неоновым улицам.',colors:['#1b2233','#f4f7fa','#4a6e96'],pkg:["pages5", "premium"]},
+ {id:9,title:'The Kinetic',desc:'Экспериментальная студия с матричным аккордеоном: свайп переворачивает кадр с эффектом перспективы.',colors:['#08080a','#efefef','#d0ff00'],pkg:["pages5", "premium", "shop"]},
+ {id:10,title:'The Machina',desc:'Бидирекциональный скролл для авто-тех: неоновая 3D-витрина с гиперкарбоновым кузовом.',colors:['#030508','#e2e8f0','#00f0ff'],pkg:["pages5", "premium"]},
+ {id:11,title:'Compression',desc:'Кинетическое портфолио на чистом CSS Flexbox: блоки сжимаются и растягиваются в такт прокрутке.',colors:['#1a1a1a','#f0f0f0','#dfff00'],pkg:["pages5"]},
+ {id:12,title:'Sleeky Pro',desc:'Фотопортфолио со slicing-слайдером, где снимки распадаются на десять вращающихся вертикальных срезов.',colors:['#0f172a','#e2e8f0','#ff6b6b'],pkg:["pages5", "booking", "premium"]},
+ {id:13,title:'Lustro Slideshow',desc:'Слайд-шоу из девяти экранов для платформы мониторинга с плавными переходами и тёмной темой.',colors:['#0a0e1a','#ffffff','#6366f1'],pkg:["pages5", "shop"]},
+ {id:14,title:'Folio Slideshow',desc:'Светлое фотопортфолио-слайд-шоу из девяти экранов с крупной типографикой и мягкими переходами.',colors:['#faf8fc','#2d1f3a','#9b7ba8'],pkg:["pages5"]},
+ {id:15,title:'HYPRLUV',desc:'Y2K-пресс-кит для артистов: неоновый лайм, оранжевый акцент и полноэкранная галерея.',colors:['#0b0b0b','#ffffff','#ff5826'],pkg:["pages5"]},
+ {id:16,title:'PixelForge AI',desc:'Лендинг генератора изображений по тексту с витриной работ, тарифами и тёмной палитрой.',colors:['#0a0a0f','#f8fafc','#a855f7'],pkg:["pages5", "premium"]},
+ {id:17,title:'Parallax Starter',desc:'Пятиэкранный лендинг с многослойным параллаксом на чистом JavaScript.',colors:['#111111','#ffffff','#9ca3af'],pkg:["pages5", "premium"]},
+ {id:18,title:'Split Index',desc:'Одностраничное портфолио с разделённой панелью: текст слева, галерея справа.',colors:['#f2f0ed','#1a1a1a','#c4553a'],pkg:["pages5"]},
+ {id:19,title:'GlassAdmin',desc:'Дашборд на glassmorphism с 3D-наклоном карточек, аналитикой и зелёными акцентами.',colors:['#0a0a0a','#34d399','#d4a574'],pkg:["pages5", "premium"]},
+ {id:20,title:'Electric Xtra',desc:'Киберпанк-лендинг в чёрном с неоновым оранжевым и бирюзовым свечением.',colors:['#0a0a0a','#ffffff','#00b2ff'],pkg:["pages5", "premium"]},
+ {id:21,title:'Christmas Piano',desc:'Интерактивное пианино на Web Audio API: каждая клавиша играет настоящую мелодию прямо в браузере.',colors:['#0d0d0d','#f4e4bc','#c41e3a'],pkg:["pages5", "premium"]},
+ {id:22,title:'String Master',desc:'Платформа для обучения игре на гитаре с интерактивными уроками и звуковыми примерами.',colors:['#0d0d0d','#f59e0b','#22c55e'],pkg:["pages5", "premium"]},
+ {id:23,title:'Nexus Flow',desc:'Киберпанк-лендинг команды в фиолетово-неоновой палитре с анимациями и секциями продуктов.',colors:['#0f051a','#e5e7eb','#00ccff'],pkg:["pages5", "premium"]},
+ {id:24,title:'Chain Summit',desc:'Конференция по AI и блокчейну: тайминг, спикеры, спонсоры и неоновый градиент.',colors:['#0a0a0a','#ffffff','#00ffff'],pkg:["pages5", "premium"]},
+ {id:25,title:'Graph Page',desc:'Аналитический дашборд с графиками, HUD-элементами и неоновыми индикаторами в реальном времени.',colors:['#0a0e27','#ffffff','#00ffcc'],pkg:["pages5", "premium"]},
+ {id:26,title:'Glossy Touch',desc:'Стеклянный портфолио с многослойным бликом, плавными переходами и глубоким синим градиентом.',colors:['#0c0c0c','#e5e7eb','#8b5a8c'],pkg:["pages5"]},
+ {id:27,title:'Lumen Eighty',desc:'Многостраничный каталог скандинавской мебели со светлой галереей и типографикой.',colors:['#ffffff','#1b1b24','#9b72cb'],pkg:["pages5", "booking", "shop"]},
+ {id:28,title:'Clearwave',desc:'Лендинг сервиса автоматизации: тарифы, интеграции и мягкая мятная палитра.',colors:['#ffffff','#1a7a6e','#dff0ee'],pkg:["pages5", "premium"]},
+ {id:29,title:'Ledger Slideshow',desc:'Презентация-слайд-шоу из девяти экранов для консалтинга: стратегия, кейсы и цифры.',colors:['#f5f0e6','#1f3a2e','#9b4a3c'],pkg:["pages5"]},
+ {id:30,title:'Aurum Gold',desc:'Тёмный сайт инвестиций в золото с котировками, графиком и формой заявки.',colors:['#0f0e0c','#f5f0e6','#d4a84b'],pkg:["pages5", "shop"]},
 ];
 
+const TOTAL=simple.length+advanced.length;
+const pad=n=>String(n).padStart(2,'0');
+const designPath=it=>it.path||(it.type==='advanced'?`variants/advanced-${pad(it.id)}/index.html`:`variants/simple-${pad(it.id)}.html`);
 function makeThumb(colors){
   const c=colors;
   return `<div class="th" style="background:${c[0]};display:flex;flex-direction:column;gap:4px;padding:8px">
@@ -467,50 +584,91 @@ function makeThumb(colors){
   </div>`;
 }
 
-let currentTab='simple';
+let currentPkg='all', currentFeat='all';
+const PKG_INFO={
+  all:      {label:'Все дизайны', price:'', note:'Полный каталог — выберите пакет услуг или особенность дизайна.'},
+  visitka:  {label:'Сайт-визитка', price:'$5', note:'Одна страница: кто вы, что делаете, контакты и кнопка «Связаться».'},
+  pages5:   {label:'Сайт до 5 страниц', price:'$10', note:'Услуги, цены, о нас, контакты и форма заявки. Заявки приходят в Telegram или на почту.'},
+  booking:  {label:'Сайт с онлайн-записью', price:'$30', note:'Клиент сам выбирает время и записывается, вы получаете уведомление.'},
+};
+const FEAT_INFO={
+  all:     {label:'Любой дизайн', note:''},
+  premium: {label:'3D и анимации', note:'Живые 3D-сцены, частицы, скролл-анимации и звук.'},
+  shop:    {label:'С магазином', note:'Каталог товаров, корзина и оформление заказа прямо на сайте.'},
+};
+function allItems(){
+  return [...simple.map((x,i)=>({...x,type:'simple',num:i+1})),
+          ...advanced.map((x,i)=>({...x,type:'advanced',num:simple.length+i+1}))];
+}
+const matchPkg=(it,pkg)=>pkg==='all'||(it.pkg||[]).includes(pkg);
+const matchFeat=(it,f)=>f==='all'||(it.pkg||[]).includes(f);
+function galleryItems(){
+  return allItems().filter(it=>matchPkg(it,currentPkg)&&matchFeat(it,currentFeat));
+}
+function syncCounters(){
+  const el=document.getElementById('totalDesigns');if(el)el.textContent=TOTAL;
+  const h=document.getElementById('designsTotal');if(h)h.textContent=TOTAL;
+  const items=allItems();
+  // счётчики каждой группы считаются в рамках выбора другой группы
+  const inPkg=p=>items.filter(i=>matchPkg(i,p)&&matchFeat(i,currentFeat));
+  const inFeat=f=>items.filter(i=>matchFeat(i,f)&&matchPkg(i,currentPkg));
+  document.querySelectorAll('[data-pkg]').forEach(c=>{c.querySelector('.cnt').textContent=inPkg(c.dataset.pkg).length});
+  document.querySelectorAll('[data-feat]').forEach(c=>{c.querySelector('.cnt').textContent=inFeat(c.dataset.feat).length});
+  document.querySelectorAll('[data-pkg]').forEach(c=>{c.classList.toggle('active',c.dataset.pkg===currentPkg)});
+  document.querySelectorAll('[data-feat]').forEach(c=>{c.classList.toggle('active',c.dataset.feat===currentFeat)});
+  const info=PKG_INFO[currentPkg]||PKG_INFO.all;
+  const finfo=FEAT_INFO[currentFeat]||FEAT_INFO.all;
+  const shown=items.filter(i=>matchPkg(i,currentPkg)&&matchFeat(i,currentFeat)).length;
+  const note=document.getElementById('filterNote');
+  if(note){
+    let html=`<b>${info.label}</b>${info.price?' <span class="chip" style="pointer-events:none"><span class="price">'+info.price+'</span></span>':''} — ${info.note}`;
+    if(currentFeat!=='all') html+=` <b style="margin-left:8px">+ ${finfo.label}</b> — ${finfo.note}`;
+    html+=` <span style="opacity:.6">Показано ${shown} из ${items.length}.</span>`;
+    note.innerHTML=html;
+  }
+  const empty=document.getElementById('emptyNote');
+  if(empty) empty.classList.toggle('show',shown===0);
+  document.querySelectorAll('[data-n]').forEach(el=>{
+    const k=el.dataset.n,c=items.filter(i=>i.pkg&&i.pkg.includes(k)).length;
+    el.textContent=c+' '+((c%10===1&&c%100!==11)?'дизайн':(c%10>=2&&c%10<=4&&(c%100<10||c%100>=20)?'дизайна':'дизайнов'));
+  });
+}
 function renderGallery(){
   const g=document.getElementById('gallery');g.innerHTML='';
-  let items=[];
-  if(currentTab==='simple') items=simple.map(x=>({...x,type:'simple'}));
-  else if(currentTab==='advanced') items=advanced.map(x=>({...x,type:'advanced'}));
-  else items=[...simple.map(x=>({...x,type:'simple'})),...advanced.map(x=>({...x,type:'advanced'}))];
-  items.forEach((it,i)=>{
-    const num=String(it.id).padStart(2,'0');
-    const card=document.createElement('div');
+  galleryItems().forEach(it=>{
+    const num=pad(it.num);
+    const card=document.createElement('a');
     card.className='card reveal';
+    card.href=designPath(it);
     card.innerHTML=`
       <div class="card-thumb">${makeThumb(it.colors)}</div>
       <span class="card-badge">${it.type==='simple'?'Простой':'Продвинутый'}</span>
       <span class="card-num">${num}</span>
-      <div class="card-info"><h4>${it.title}</h4><p>${it.desc}</p></div>`;
-    card.addEventListener('click',()=>openModal(it));
+      <div class="card-info"><h4>${it.title}</h4><p>${it.desc}</p><span class="card-open">Открыть дизайн →</span></div>`;
     g.appendChild(card);
   });
   // reveal
   setTimeout(()=>{document.querySelectorAll('.card.reveal').forEach(el=>el.classList.add('in'));},50);
 }
-document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');currentTab=t.dataset.tab;renderGallery();}));
+document.querySelectorAll('[data-pkg]').forEach(c=>c.addEventListener('click',()=>{currentPkg=c.dataset.pkg;syncCounters();renderGallery();}));
+document.querySelectorAll('[data-feat]').forEach(c=>c.addEventListener('click',()=>{currentFeat=c.dataset.feat;syncCounters();renderGallery();}));
+syncCounters();
 renderGallery();
+window.setFilter=pkg=>{currentPkg=pkg;currentFeat='all';syncCounters();renderGallery();
+  const d=document.getElementById('designs');
+  if(d){ try{ d.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){ d.scrollIntoView&&d.scrollIntoView(); } }};
+document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();window.setFilter(a.dataset.pick);
+}));
+// подсветка примера, на который перешли
+document.querySelectorAll('a[href^="#ex-"]').forEach(a=>a.addEventListener('click',()=>{
+  const t=document.getElementById(a.getAttribute('href').slice(1));
+  if(!t) return;
+  document.querySelectorAll('.ex-card').forEach(c=>c.classList.remove('flash'));
+  t.classList.add('flash');
+  setTimeout(()=>t.classList.remove('flash'),2400);
+}));
 
-let modalOpen=false;
-function openModal(it){
-  const m=document.getElementById('modal');const f=document.getElementById('modalFrame');
-  const id=String(it.id).padStart(2,'0');
-  const src = it.type==='advanced' ? `variants/advanced-${id}/index.html` : `variants/simple-${id}.html`;
-  f.src=src;
-  m.classList.add('open');
-  modalOpen=true;
-  try{history.pushState({modal:true},'');}catch(e){}
-}
-document.getElementById('modalClose').addEventListener('click',()=>closeModal(false));
-document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal(false);});
-function closeModal(fromPop){
-  const m=document.getElementById('modal');m.classList.remove('open');
-  setTimeout(()=>{document.getElementById('modalFrame').src='about:blank';},300);
-  if(modalOpen && !fromPop){ modalOpen=false; try{history.back();}catch(e){} }
-  else { modalOpen=false; }
-}
-window.addEventListener('popstate',()=>{ if(modalOpen){ closeModal(true); } });
 
 // mobile burger
 const burger=document.getElementById('burger');
