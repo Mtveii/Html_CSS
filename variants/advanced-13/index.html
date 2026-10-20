@@ -317,57 +317,6 @@ html,body{height:100%;width:100%;background:var(--bg);color:var(--ink);font-fami
 .cmp-table td.center{text-align:center}
 .cmp-footnote{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);text-align:right;padding:12px 6px 0}
 
-/* ====== SLIDE 8 — MORE FROM TEMPLATEMO (NEW) ====== */
-.s-more{gap:5vmin;justify-content:center}
-.s-more-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
-.s-more-head .sm-l{flex:1;min-width:300px}
-.s-more-head h2{font-size:clamp(36px,4.6vw,60px);margin-top:18px}
-.s-more-head .sm-r{font-family:var(--font-body);font-size:14px;color:var(--ink-2);max-width:340px;line-height:1.55}
-.s-more-head .sm-r a{color:var(--indigo-soft);text-decoration:none;border-bottom:1px solid rgba(165,180,252,.4);transition:border-color .25s}
-.s-more-head .sm-r a:hover{border-color:var(--indigo-soft)}
-.more-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.more-card{display:flex;flex-direction:column;text-decoration:none;color:inherit;overflow:hidden;transition:transform .4s var(--ee),border-color .4s var(--ee),box-shadow .4s var(--ee);opacity:0}
-.more-card:hover{transform:translateY(-6px);border-color:rgba(165,180,252,.4);box-shadow:0 20px 40px rgba(0,0,0,.3),0 0 30px rgba(99,102,241,.12)}
-/* Entry animation — keyframes don't conflict with hover transitions */
-@keyframes moreCardIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-.slide.active .more-card{animation:moreCardIn 1s var(--ee) forwards}
-.slide.active .more-card:nth-child(1){animation-delay:.6s}
-.slide.active .more-card:nth-child(2){animation-delay:.75s}
-.slide.active .more-card:nth-child(3){animation-delay:.9s}
-.slide.active .more-card:nth-child(4){animation-delay:1.05s}
-.more-card .mc-thumb{aspect-ratio:16/10;overflow:hidden;position:relative;background:linear-gradient(135deg,rgba(99,102,241,.15),rgba(236,72,153,.08));border-bottom:1px solid var(--line-2)}
-.more-card .mc-thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .8s var(--ee);display:block}
-.more-card:hover .mc-thumb img{transform:scale(1.06);transform-origin:top center}
-.more-card .mc-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(10,14,26,.5));pointer-events:none;opacity:.6}
-.more-card .mc-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
-.more-card .mc-tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--indigo-soft);display:flex;align-items:center;gap:8px}
-.more-card .mc-tag .pip{width:5px;height:5px;border-radius:50%;background:var(--indigo);box-shadow:0 0 8px var(--indigo)}
-.more-card .mc-title{font-family:var(--font-sans);font-weight:500;font-size:17px;letter-spacing:-.01em;line-height:1.25}
-.more-card .mc-desc{font-family:var(--font-body);font-size:12.5px;line-height:1.5;color:var(--ink-3);flex:1}
-.more-card .mc-cta{font-family:var(--font-body);font-size:12px;color:var(--indigo-soft);font-weight:500;display:inline-flex;align-items:center;gap:6px;margin-top:6px}
-.more-card .mc-cta span{transition:transform .3s}
-.more-card:hover .mc-cta span{transform:translateX(4px)}
-
-/* ====== TEMPLATEMO CREDIT (bottom-right, mirrors section-tag) ====== */
-.tm-credit{position:fixed;bottom:28px;right:32px;z-index:100;font-family:var(--font-mono);font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--ink-3);text-decoration:none;display:flex;gap:8px;align-items:center;transition:color .25s}
-.tm-credit:hover{color:var(--ink)}
-.tm-credit .tm-dot{width:5px;height:5px;border-radius:50%;background:var(--pink-soft);box-shadow:0 0 10px var(--pink);animation:pip 2s infinite}
-.tm-credit .tm-label{opacity:.7}
-.tm-credit:hover .tm-label{opacity:1}
-
-/* In-flow footer — only renders on mobile, sits at bottom of each slide content */
-.slide-footer{display:none}
-@media (max-width:640px){
-  /* Hide fixed chrome that would be sticky */
-  .section-tag,.tm-credit{display:none}
-  /* Show in-flow footer at bottom of slide content */
-  .slide-footer{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:24px 0 0;margin-top:auto;border-top:1px solid var(--line-2);font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);flex-wrap:wrap}
-  .slide-footer .sf-section{display:flex;align-items:center;gap:8px}
-  .slide-footer .sf-section .pip{width:5px;height:5px;border-radius:50%;background:var(--indigo-soft);box-shadow:0 0 10px var(--indigo);animation:pip 2s infinite}
-  .slide-footer .sf-credit{display:flex;align-items:center;gap:7px;color:var(--ink-3);text-decoration:none}
-  .slide-footer .sf-credit .pip{width:5px;height:5px;border-radius:50%;background:var(--pink-soft);box-shadow:0 0 10px var(--pink)}
-}
-
 /* ====== SLIDE 9 — CTA ====== */
 .s-cta{align-items:center;justify-content:center;text-align:center;padding:90px 6vmin 80px}
 .s-cta-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:90%;height:120%;background:radial-gradient(ellipse,rgba(236,72,153,.18),transparent 60%);filter:blur(60px);z-index:-1;animation:coverPulse 6s ease-in-out infinite alternate}
@@ -427,7 +376,7 @@ html,body{height:100%;width:100%;background:var(--bg);color:var(--ink);font-fami
 </head>
 <!--
   Lustro Slideshow
-  https://templatemo.com/tm-624-lustro-slideshow
+  https://digitalweb.ru/tm-624-lustro-slideshow
 -->
 <body>
 <a href="../../index.html#designs" style="position:fixed;top:16px;left:16px;z-index:9999;padding:10px 16px;border-radius:10px;background:rgba(0,0,0,.7);color:#fff;font-family:system-ui,sans-serif;font-size:13px;font-weight:600;text-decoration:none;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2)">← Назад к каталогу</a>
@@ -438,8 +387,8 @@ html,body{height:100%;width:100%;background:var(--bg);color:var(--ink);font-fami
 
 <div class="section-tag"><span class="pip"></span><span id="sectionName">Cover</span></div>
 
-<a class="tm-credit" href="https://templatemo.com" target="_blank" rel="nofollow noopener" aria-label="Designed by TemplateMo">
-  <span class="tm-dot"></span><span class="tm-label">Design: TemplateMo</span>
+<a class="tm-credit" href="#" target="_blank" rel="nofollow noopener" aria-label="Designed by DigitalWeb">
+  
 </a>
 
 <div class="deck" id="deck">
@@ -790,57 +739,6 @@ html,body{height:100%;width:100%;background:var(--bg);color:var(--ink);font-fami
     </div>
   </section>
 
-  <!-- ============ 8. MORE FROM TEMPLATEMO (NEW) ============ -->
-  <section class="slide" data-section="More templates" data-sub="From the TemplateMo collection">
-    <div class="slide-inner s-more">
-      <div class="s-more-head">
-        <div class="sm-l">
-          <div class="eyebrow reveal"><span class="dt"></span>You might also like</div>
-          <h2 class="h-display reveal">More from <span class="grd">TemplateMo</span>.</h2>
-        </div>
-        <p class="sm-r reveal">Four of the latest free HTML &amp; CSS templates from our collection. Browse the full catalog at <a href="https://templatemo.com" target="_blank" rel="nofollow noopener">templatemo.com</a>.</p>
-      </div>
-      <div class="more-grid">
-        <a class="more-card glass-card" href="https://templatemo.com/tm-622-clearwave" target="_blank" rel="nofollow noopener">
-          <div class="mc-thumb"><img src="images//tm-622-clearwave.jpg" alt="Clearwave template thumbnail" loading="lazy"></div>
-          <div class="mc-body">
-            <div class="mc-tag"><span class="pip"></span>TM-622 &middot; SaaS</div>
-            <div class="mc-title">Clearwave</div>
-            <div class="mc-desc">A free SaaS landing page template built with pure HTML, CSS, and JavaScript &mdash; no frameworks, no dependencies.</div>
-            <div class="mc-cta">View template <span>&rarr;</span></div>
-          </div>
-        </a>
-        <a class="more-card glass-card" href="https://templatemo.com/tm-621-luminary" target="_blank" rel="nofollow noopener">
-          <div class="mc-thumb"><img src="images//tm-621-luminary.jpg" alt="Luminary template thumbnail" loading="lazy"></div>
-          <div class="mc-body">
-            <div class="mc-tag"><span class="pip"></span>TM-621 &middot; SaaS / B2B</div>
-            <div class="mc-title">Luminary</div>
-            <div class="mc-desc">Designed for SaaS platforms, workflow automation tools, and B2B technology product launches.</div>
-            <div class="mc-cta">View template <span>&rarr;</span></div>
-          </div>
-        </a>
-        <a class="more-card glass-card" href="https://templatemo.com/tm-620-compression" target="_blank" rel="nofollow noopener">
-          <div class="mc-thumb"><img src="images//tm-620-compression.jpg" alt="Compression template thumbnail" loading="lazy"></div>
-          <div class="mc-body">
-            <div class="mc-tag"><span class="pip"></span>TM-620 &middot; Portfolio</div>
-            <div class="mc-title">Compression</div>
-            <div class="mc-desc">A kinetic portfolio template built entirely with CSS Flexbox and hover-driven transitions across five vertical panels.</div>
-            <div class="mc-cta">View template <span>&rarr;</span></div>
-          </div>
-        </a>
-        <a class="more-card glass-card" href="https://templatemo.com/tm-619-axis-industrial" target="_blank" rel="nofollow noopener">
-          <div class="mc-thumb"><img src="images//tm-619-axis-industrial.jpg" alt="Axis Industrial template thumbnail" loading="lazy"></div>
-          <div class="mc-body">
-            <div class="mc-tag"><span class="pip"></span>TM-619 &middot; Corporate</div>
-            <div class="mc-title">Axis Industrial</div>
-            <div class="mc-desc">A free multi-page HTML &amp; CSS template built for corporate, tech, and industrial websites.</div>
-            <div class="mc-cta">View template <span>&rarr;</span></div>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ 9. CTA ============ -->
   <section class="slide" data-section="Get started" data-sub="Start your trial">
     <div class="slide-inner s-cta">
@@ -914,7 +812,7 @@ html,body{height:100%;width:100%;background:var(--bg);color:var(--ink);font-fami
     var footer=document.createElement('div');
     footer.className='slide-footer';
     footer.innerHTML='<div class="sf-section"><span class="pip"></span><span>'+s.dataset.section+'</span></div>'+
-      '<a class="sf-credit" href="https://templatemo.com" target="_blank" rel="nofollow noopener"><span class="pip"></span><span>Design: TemplateMo</span></a>';
+      '<a class="sf-credit" href="#" target="_blank" rel="nofollow noopener"><span class="pip"></span></a>';
     inner.appendChild(footer);
   });
 
