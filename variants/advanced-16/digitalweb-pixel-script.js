@@ -1,7 +1,5 @@
 /*
 
-DigitalWeb 617 Pixel Forge
-https://digitalweb.ru/tm-617-pixel-forge
 
 */
 

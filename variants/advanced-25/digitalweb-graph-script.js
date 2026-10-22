@@ -1,8 +1,6 @@
 /* JavaScript Document
 
-DigitalWeb 602 Graph Page
 
-https://digitalweb.ru/tm-602-graph-page
 
 */
 

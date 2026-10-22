@@ -1,6 +1,4 @@
 /*
-DigitalWeb 622 Clearwave
-https://digitalweb.ru/tm-622-clearwave
 Free for personal and commercial use
 */
 

@@ -440,7 +440,7 @@ section{position:relative;z-index:1;padding:100px 32px}
     <div class="section-head reveal">
       <div class="eyebrow">Каталог дизайнов</div>
       <h2><span id="designsTotal">60</span> вариантов<br>оформления</h2>
-      <p>Не просто смена цветов — каждая страница это отдельная концепция: от чистого минимализма до 3D-пространств с анимацией скролла. Выберите нужный пакет услуг в фильтре — покажем только подходящие дизайны. Нажмите на карточку — откроется полная страница дизайна, вернуться можно кнопкой в левом верхнем углу.</p>
+      <p>Не просто смена цветов — каждая страница это отдельная концепция: от чистого минимализма до 3D-пространств с анимацией скролла. Выберите нужный пакет услуг в фильтре — покажем только подходящие дизайны.</p>
     </div>
     <div class="gallery-tabs">
       <div class="filter-label">Пакет услуги</div>
@@ -693,18 +693,18 @@ function syncCounters(){
 }
 function renderGallery(){
   const g=document.getElementById('gallery');g.innerHTML='';
-  galleryItems().forEach(it=>{
-    const num=pad(it.num);
-    const card=document.createElement('a');
-    card.className='card reveal';
-    card.href=designPath(it);
-    card.innerHTML=`
-      <div class="card-thumb">${makeThumb(it.colors)}</div>
-      <span class="card-badge">${it.type==='simple'?'Простой':'Продвинутый'}</span>
-      <span class="card-num">${num}</span>
-      <div class="card-info"><h4>${it.title}</h4><p>${it.desc}</p><span class="card-open">Открыть дизайн →</span></div>`;
-    g.appendChild(card);
-  });
+   galleryItems().forEach(it=>{
+     const num=pad(it.num);
+     const card=document.createElement('a');
+     card.className='card reveal';
+     card.href=designPath(it);
+     card.innerHTML=`
+       <div class="card-thumb">${makeThumb(it.colors)}</div>
+       <span class="card-badge">${it.type==='simple'?'Простой':'Продвинутый'}</span>
+       <span class="card-num">${num}</span>
+       <div class="card-info"><h4>${it.title}</h4><p>${it.desc}</p></div>`;
+     g.appendChild(card);
+   });
   // reveal
   setTimeout(()=>{document.querySelectorAll('.card.reveal').forEach(el=>el.classList.add('in'));},50);
 }

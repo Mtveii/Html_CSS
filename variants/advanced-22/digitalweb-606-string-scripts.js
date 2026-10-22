@@ -1,8 +1,6 @@
 /* JavaScript Document
 
-DigitalWeb 606 String Master
 
-https://digitalweb.ru/tm-606-string-master
 
 */
 

@@ -1,8 +1,6 @@
 /* JavaScript Document
 
-DigitalWeb 616 Split Index
 
-https://digitalweb.ru/tm-616-split-index
 
 */
 

@@ -1,6 +1,5 @@
 /*
   Lumen Eighty Template
-  https://digitalweb.ru/tm-628-lumen-eighty
 */
 
 (function () {

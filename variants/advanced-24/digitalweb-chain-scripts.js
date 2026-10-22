@@ -1,8 +1,6 @@
 /* JavaScript Document
 
-DigitalWeb 601 Chain Summit
 
-https://digitalweb.ru/tm-601-chain-summit
 
 */
 

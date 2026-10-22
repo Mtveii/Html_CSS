@@ -1,8 +1,6 @@
 /* JavaScript Document
 
-DigitalWeb 604 Christmas Piano
 
-https://digitalweb.ru/tm-604-christmas-piano
 
 */
 

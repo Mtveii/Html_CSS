@@ -2,9 +2,7 @@
 
 /*
 
-DigitalWeb 609 Crypto Vault
 
-https://digitalweb.ru/tm-609-crypto-vault
 
 */
 

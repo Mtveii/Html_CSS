@@ -2,9 +2,7 @@
 
 JavaScript Document
 
-DigitalWeb 611 Maison Doree
 
-https://digitalweb.ru/tm-611-maison-doree
 
 */
 

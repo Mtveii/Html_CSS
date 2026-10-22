@@ -1,6 +1,5 @@
 /*
    COMPRESSION — TM-620
-   https://digitalweb.ru/tm-620-compression
 
    
    Scroll reveal with IntersectionObserver

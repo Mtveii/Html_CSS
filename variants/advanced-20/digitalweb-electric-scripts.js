@@ -4,7 +4,6 @@
 
 DigitalWeb 596 Electric Xtra
 
-https://digitalweb.ru/tm-596-electric-xtra
 
 */
 
