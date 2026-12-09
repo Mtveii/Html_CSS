@@ -214,27 +214,6 @@
       width: 100%;
     }
 
-    .btn-header {
-      background: var(--grad-primary);
-      color: var(--text-main);
-      padding: 10px 24px;
-      border-radius: 30px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
-      transition: var(--transition-smooth);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-header:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(139, 92, 246, 0.5), 0 0 15px rgba(6, 182, 212, 0.3);
-    }
-
     .hamburger {
       display: none;
       flex-direction: column;
@@ -320,62 +299,6 @@
       margin-bottom: 40px;
       font-weight: 300;
       max-width: 540px;
-    }
-
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 48px;
-    }
-
-    .btn-download {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      padding: 12px 28px;
-      border-radius: 16px;
-      transition: var(--transition-smooth);
-      cursor: pointer;
-    }
-
-    .btn-download:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.25);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
-    }
-
-    .btn-download.primary {
-      background: var(--grad-primary);
-      border: none;
-      box-shadow: 0 8px 25px rgba(139, 92, 246, 0.35);
-    }
-
-    .btn-download.primary:hover {
-      box-shadow: 0 12px 30px rgba(139, 92, 246, 0.5), 0 0 20px rgba(6, 182, 212, 0.3);
-    }
-
-    .btn-download-text {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      line-height: 1.2;
-    }
-
-    .btn-download-text span:first-child {
-      font-size: 0.75rem;
-      color: rgba(255, 255, 255, 0.6);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .btn-download-text span:last-child {
-      font-size: 1.05rem;
-      font-weight: 700;
     }
 
     .hero-stats {
@@ -1436,152 +1359,6 @@
     }
 
     /* ==========================================
-       8. DOWNLOAD CALL-TO-ACTION (CTA) BLOCK
-       ========================================== */
-    .download-cta {
-      padding: 100px 0;
-      position: relative;
-    }
-
-    .cta-card {
-      background: linear-gradient(135deg, rgba(15, 16, 25, 0.9) 0%, rgba(7, 7, 10, 0.95) 100%);
-      border: 1px solid rgba(139, 92, 246, 0.25);
-      border-radius: 40px;
-      padding: 80px 60px;
-      overflow: hidden;
-      position: relative;
-      box-shadow: 
-        0 30px 60px -20px rgba(0,0,0,0.8),
-        0 0 50px rgba(139, 92, 246, 0.1);
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 60px;
-      align-items: center;
-    }
-
-    /* Blur shapes in CTA background */
-    .cta-card::before {
-      content: '';
-      position: absolute;
-      top: -10%;
-      right: -10%;
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, transparent 70%);
-      filter: blur(50px);
-      pointer-events: none;
-    }
-
-    .cta-card::after {
-      content: '';
-      position: absolute;
-      bottom: -10%;
-      left: -10%;
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(6, 182, 212, 0.2) 0%, transparent 70%);
-      filter: blur(50px);
-      pointer-events: none;
-    }
-
-    .cta-content {
-      position: relative;
-      z-index: 2;
-    }
-
-    .cta-title {
-      font-size: 3rem;
-      font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: 20px;
-      letter-spacing: -0.02em;
-    }
-
-    .cta-desc {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-      margin-bottom: 40px;
-      max-width: 500px;
-      font-weight: 300;
-    }
-
-    .cta-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 32px;
-    }
-
-    .ticker-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .ticker-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10b981;
-      animation: pulseGreen 1.5s infinite;
-    }
-
-    @keyframes pulseGreen {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
-
-    .ticker-count {
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .cta-visual {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-      z-index: 2;
-    }
-
-    .qr-container {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 32px;
-      padding: 30px;
-      text-align: center;
-      box-shadow: 0 20px 45px -15px rgba(0,0,0,0.5);
-      backdrop-filter: blur(10px);
-      max-width: 260px;
-    }
-
-    .qr-code {
-      width: 160px;
-      height: 160px;
-      background: #fff;
-      border-radius: 20px;
-      padding: 12px;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .qr-code svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .qr-container p {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    /* ==========================================
        9. DETAILED FOOTER
        ========================================== */
     footer {
@@ -1738,10 +1515,6 @@
       .hero-title {
         font-size: 3.2rem;
       }
-      .cta-card {
-        grid-template-columns: 1.1fr 0.9fr;
-        padding: 60px 40px;
-      }
     }
 
     @media (max-width: 968px) {
@@ -1757,9 +1530,6 @@
       }
       .hero-desc {
         max-width: 600px;
-      }
-      .hero-cta {
-        justify-content: center;
       }
       .hero-stats {
         justify-content: center;
@@ -1811,24 +1581,6 @@
         grid-template-columns: 1fr;
       }
 
-      .cta-card {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        text-align: center;
-        padding: 60px 30px;
-      }
-      .cta-content {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-      .cta-buttons {
-        justify-content: center;
-      }
-      .cta-desc {
-        max-width: 600px;
-      }
-
       .footer-grid {
         grid-template-columns: 1.5fr repeat(3, 1fr);
       }
@@ -1865,10 +1617,6 @@
 
       .hamburger {
         display: flex;
-      }
-
-      .btn-header {
-        display: none; /* Hide in mobile navbar, let user use CTA badges */
       }
 
       .hero-title {
@@ -1927,8 +1675,6 @@
 <body>
 <a href="../index.html#designs" style="position:fixed;top:16px;left:16px;z-index:9999;padding:10px 16px;border-radius:10px;background:rgba(0,0,0,.7);color:#fff;font-family:system-ui,sans-serif;font-size:13px;font-weight:600;text-decoration:none;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2)">← Назад к каталогу</a>
 
-  </div>
-
   <!-- ==========================================
        1. HEADER & NAVIGATION
        ========================================== -->
@@ -1943,13 +1689,8 @@
         <li><a href="#features" class="nav-link">Features</a></li>
         <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
         <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
-        <li><a href="#download" class="nav-link">Download</a></li>
       </ul>
 
-      <a href="#download" class="btn-header">
-        <span>Download Now</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-      </a>
 
       <button class="hamburger" id="hamburger" aria-label="Toggle menu">
         <span></span>
@@ -1974,27 +1715,6 @@
           Pulse AI is a secure local cognitive environment. Sync your assets, automate scheduling, and receive bank-grade security recommendations in real-time. Uncompromised privacy. Infinite power.
         </p>
         
-        <div class="hero-cta">
-          <a href="#download" class="btn-download primary">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C3.79 16.3 3.03 9.73 7.28 9.54c1.43.06 2.3.94 3.14.94.83 0 1.98-.94 3.56-.87 1.63.07 2.87.67 3.55 1.68-3.26 1.96-2.73 6.14.33 7.39-.62 1.58-1.43 3.19-2.81 4.6zM12.03 9.25c-.15-2.83 2.2-5.15 4.91-5.25.26 3.18-3.03 5.4-4.91 5.25z"/>
-            </svg>
-            <div class="btn-download-text">
-              <span>Download on the</span>
-              <span>App Store</span>
-            </div>
-          </a>
-          <a href="#download" class="btn-download">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M5.22 3c-.18.18-.32.47-.32.86v16.29c0 .38.14.67.32.85l.08.08L15.35 11.9v-.16L5.3 3.08l-.08-.08zM18.71 8.55l-3.36 3.35v.17l3.36 3.36.08-.05 3.97-2.26c1.13-.64 1.13-1.7 0-2.35l-3.97-2.27-.08.05zM15.35 11.83L5.3 1.78c-.37-.37-.99-.37-1.36 0l11.41 10.05zM15.35 11.99l-11.41 10c.37.37.99.37 1.36 0l10.05-10z"/>
-            </svg>
-            <div class="btn-download-text">
-              <span>Get it on</span>
-              <span>Google Play</span>
-            </div>
-          </a>
-        </div>
-
         <div class="hero-stats">
           <div class="stat-item">
             <h3>4.9★</h3>
@@ -2531,84 +2251,6 @@
     </div>
   </section>
 
-  <!-- ==========================================
-       6. DOWNLOAD CALL-TO-ACTION (CTA)
-       ========================================== -->
-  <section class="download-cta" id="download">
-    <div class="container">
-      <div class="cta-card">
-        <div class="cta-content">
-          <h2 class="cta-title">Unlock Your Digital Power Centers</h2>
-          <p class="cta-desc">Download Pulse AI today. Connect all digital interfaces, assets, and workflows. Zero-setup fee, no account locking, completely self-hosted.</p>
-          
-          <div class="cta-buttons">
-            <a href="#" class="btn-download primary">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C3.79 16.3 3.03 9.73 7.28 9.54c1.43.06 2.3.94 3.14.94.83 0 1.98-.94 3.56-.87 1.63.07 2.87.67 3.55 1.68-3.26 1.96-2.73 6.14.33 7.39-.62 1.58-1.43 3.19-2.81 4.6zM12.03 9.25c-.15-2.83 2.2-5.15 4.91-5.25.26 3.18-3.03 5.4-4.91 5.25z"/>
-              </svg>
-              <div class="btn-download-text">
-                <span>Download on the</span>
-                <span>App Store</span>
-              </div>
-            </a>
-            <a href="#" class="btn-download">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M5.22 3c-.18.18-.32.47-.32.86v16.29c0 .38.14.67.32.85l.08.08L15.35 11.9v-.16L5.3 3.08l-.08-.08zM18.71 8.55l-3.36 3.35v.17l3.36 3.36.08-.05 3.97-2.26c1.13-.64 1.13-1.7 0-2.35l-3.97-2.27-.08.05zM15.35 11.83L5.3 1.78c-.37-.37-.99-.37-1.36 0l11.41 10.05zM15.35 11.99l-11.41 10c.37.37.99.37 1.36 0l10.05-10z"/>
-              </svg>
-              <div class="btn-download-text">
-                <span>Get it on</span>
-                <span>Google Play</span>
-              </div>
-            </a>
-          </div>
-
-          <div class="ticker-wrap">
-            <span class="ticker-dot"></span>
-            <span>Live Ticker: <span class="ticker-count" id="ticker-count">2,491,302</span> downloads and counting</span>
-          </div>
-        </div>
-
-        <div class="cta-visual">
-          <div class="qr-container">
-            <div class="qr-code">
-              <!-- Premium custom vector QR Code -->
-              <svg viewBox="0 0 100 100">
-                <rect width="100" height="100" fill="#ffffff"/>
-                <!-- Outer anchors -->
-                <rect x="5" y="5" width="20" height="20" fill="#07070a"/>
-                <rect x="9" y="9" width="12" height="12" fill="#ffffff"/>
-                <rect x="12" y="12" width="6" height="6" fill="#07070a"/>
-                
-                <rect x="75" y="5" width="20" height="20" fill="#07070a"/>
-                <rect x="79" y="9" width="12" height="12" fill="#ffffff"/>
-                <rect x="82" y="12" width="6" height="6" fill="#07070a"/>
-
-                <rect x="5" y="75" width="20" height="20" fill="#07070a"/>
-                <rect x="9" y="79" width="12" height="12" fill="#ffffff"/>
-                <rect x="12" y="82" width="6" height="6" fill="#07070a"/>
-
-                <!-- Micro structures -->
-                <rect x="35" y="5" width="6" height="12" fill="#07070a"/>
-                <rect x="45" y="15" width="12" height="6" fill="#07070a"/>
-                <rect x="30" y="30" width="10" height="10" fill="#07070a"/>
-                <rect x="45" y="35" width="10" height="15" fill="#07070a"/>
-                <rect x="60" y="30" width="15" height="10" fill="#07070a"/>
-                
-                <rect x="75" y="45" width="6" height="12" fill="#07070a"/>
-                <rect x="85" y="60" width="10" height="6" fill="#07070a"/>
-                
-                <rect x="35" y="75" width="12" height="6" fill="#07070a"/>
-                <rect x="40" y="85" width="15" height="10" fill="#07070a"/>
-                <rect x="60" y="75" width="20" height="20" fill="#07070a"/>
-                <rect x="65" y="80" width="10" height="10" fill="#ffffff"/>
-              </svg>
-            </div>
-            <p>Scan to Install</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ==========================================
        7. DETAILED FOOTER
@@ -2641,7 +2283,6 @@
             <li><a href="#features">AI Engine</a></li>
             <li><a href="#features">Smart Yield</a></li>
             <li><a href="#features">Local Sync</a></li>
-            <li><a href="#download">Pricing Plan</a></li>
           </ul>
         </div>
 
@@ -2802,33 +2443,7 @@
       }
     }
 
-    // Live Download Counter Ticker Animation
-    let count = 2491302;
-    const counterElement = document.getElementById('ticker-count');
-    
-    function updateCounter() {
-      // Simulate new downloads arriving at varying frequencies
-      const randomInc = Math.floor(Math.random() * 3) + 1; // Increment by 1-3
-      count += randomInc;
-      
-      // Format number with commas
-      counterElement.textContent = count.toLocaleString('en-US');
-      
-      // Call again in 1.5s to 3s
-      const delay = Math.random() * 1500 + 1500;
-      setTimeout(updateCounter, delay);
-    }
-    
-    // Start ticker
-    updateCounter();
   </script>
 
-  <!-- Related Templates -->
-  <section style="background:#f8fafc;border-top:1px solid #e2e8f0;padding:3rem 0;margin-top:2rem">
-    <div style="max-width:900px;margin:0 auto;padding:0 2rem">
-      
-      </div>
-    </div>
-  </section>
 </body>
 </html>
