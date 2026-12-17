@@ -100,6 +100,7 @@ def send_resend(subject, body, reply_to):
 
 
 def handler(request):
+    # Точка входа Vercel: обрабатываем префлайш, валидацию и отправку заявки.
     if request.get("method", "POST").upper() == "OPTIONS":
         return reply(204, {"ok": True})
 
