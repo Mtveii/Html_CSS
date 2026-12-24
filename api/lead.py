@@ -27,6 +27,7 @@ import ssl
 import urllib.request
 import urllib.error
 from email.mime.text import MIMEText
+from http.server import BaseHTTPRequestHandler
 
 MAIL_TO = os.environ.get("MAIL_TO", "digitalifoundry@gmail.com")
 MAIL_FROM = os.environ.get("MAIL_FROM", "digitalifoundry@gmail.com")
@@ -42,11 +43,6 @@ def cors():
         "Access-Control-Allow-Headers": "Content-Type",
         "Access-Control-Allow-Methods": "POST, OPTIONS",
     }
-
-
-def reply(status, payload):
-    out = {"headers": cors(), "statusCode": status, "body": json.dumps(payload, ensure_ascii=False)}
-    return out
 
 
 def build_text(d):
@@ -99,25 +95,13 @@ def send_resend(subject, body, reply_to):
         return r.status
 
 
-def handler(request):
-    # Точка входа Vercel: обрабатываем префлайш, валидацию и отправку заявки.
-    if request.get("method", "POST").upper() == "OPTIONS":
-        return reply(204, {"ok": True})
-
-    try:
-        raw = request.get("body") or "{}"
-        if isinstance(raw, bytes):
-            raw = raw.decode("utf-8")
-        d = json.loads(raw)
-    except Exception:
-        return reply(400, {"ok": False, "error": "bad json"})
-
+def process(d):
     name = (d.get("name") or "").strip()
     contact = (d.get("contact") or "").strip()
     message = (d.get("message") or "").strip()
 
     if len(name) < 2 or len(contact) < 5 or len(message) < 10:
-        return reply(422, {"ok": False, "error": "not enough data"})
+        return 422, {"ok": False, "error": "not enough data"}
 
     subject = "Новая заявка с сайта DigitalWeb — " + name
     body = build_text(d)
@@ -126,7 +110,7 @@ def handler(request):
     if APP_PASSWORD:
         try:
             send_smtp(subject, body, reply_to)
-            return reply(200, {"ok": True, "channel": "smtp"})
+            return 200, {"ok": True, "channel": "smtp"}
         except Exception as e:
             last_error = "smtp: " + str(e)[:200]
     else:
@@ -135,8 +119,39 @@ def handler(request):
     if RESEND_KEY:
         try:
             send_resend(subject, body, reply_to)
-            return reply(200, {"ok": True, "channel": "resend"})
+            return 200, {"ok": True, "channel": "resend"}
         except Exception as e:
             last_error += " | resend: " + str(e)[:200]
 
-    return reply(500, {"ok": False, "error": last_error})
+    return 500, {"ok": False, "error": last_error}
+
+
+class handler(BaseHTTPRequestHandler):
+    def send_json(self, status, payload=None):
+        body = b"" if status == 204 or payload is None else json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        for key, value in cors().items():
+            self.send_header(key, value)
+        if body:
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if body:
+            self.wfile.write(body)
+
+    def do_OPTIONS(self):
+        self.send_json(204)
+
+    def do_POST(self):
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+            raw = self.rfile.read(length) if length > 0 else b""
+            data = json.loads(raw or b"{}")
+            if not isinstance(data, dict):
+                raise ValueError("object expected")
+        except Exception:
+            self.send_json(400, {"ok": False, "error": "bad json"})
+            return
+
+        status, payload = process(data)
+        self.send_json(status, payload)
